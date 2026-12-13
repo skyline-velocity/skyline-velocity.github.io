@@ -1,0 +1,40 @@
+name: Migrate Skyline Velocity Release Assets
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  migrate-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download source assets
+        run: |
+          mkdir -p assets
+          curl -fL --retry 5 --retry-all-errors -o assets/SkylineVelocity-2.1.2-setup.exe "https://github.com/JaydenNebula/JaydenNebula.github.io/releases/download/v2.1.2/SkylineVelocity-2.1.2-setup.exe"
+          curl -fL --retry 5 --retry-all-errors -o assets/SkylineVelocity-2.1.2-win-x64-portable.zip "https://github.com/JaydenNebula/JaydenNebula.github.io/releases/download/v2.1.2/SkylineVelocity-2.1.2-win-x64-portable.zip"
+          curl -fL --retry 5 --retry-all-errors -o assets/SkylineVelocity-2.0.0-android.apk "https://github.com/JaydenNebula/JaydenNebula.github.io/releases/download/v2.1.2/SkylineVelocity-2.0.0-android.apk"
+
+      - name: Verify asset sizes
+        run: |
+          test "$(stat -c%s assets/SkylineVelocity-2.1.2-setup.exe)" = "73063811"
+          test "$(stat -c%s assets/SkylineVelocity-2.1.2-win-x64-portable.zip)" = "113392041"
+          test "$(stat -c%s assets/SkylineVelocity-2.0.0-android.apk)" = "128054"
+
+      - name: Create release and upload assets
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.1.2
+          name: Skyline Velocity v2.1.2
+          target_commitish: main
+          draft: false
+          prerelease: false
+          body: |
+            Skyline Velocity official release assets.
+            Windows installer, Windows portable package, and Android developer preview 2.0 are included.
+          files: |
+            assets/SkylineVelocity-2.1.2-setup.exe
+            assets/SkylineVelocity-2.1.2-win-x64-portable.zip
+            assets/SkylineVelocity-2.0.0-android.apk

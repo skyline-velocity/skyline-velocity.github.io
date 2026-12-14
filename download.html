@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>下载中心 · Skyline Velocity</title>
+<meta name="description" content="Skyline Velocity 下载中心：限时免费获取 Windows 安装包、免安装便携包与 Android 开发者预览版。">
+<style>
+:root{
+  --c-primary:#cc785c; --c-primary-active:#a9583e; --c-primary-soft:rgba(204,120,92,.14);
+  --c-amber:#e8a55a; --c-teal:#5db8a6; --c-violet:#8f7ad0; --c-bad:#c64545;
+  --c-ink:#141413; --c-body:#3d3d3a; --c-body-strong:#252523;
+  --c-muted:#6c6a64; --c-muted-soft:#8e8b82;
+  --c-hairline:#e6dfd8; --c-hairline-soft:#ebe6df;
+  --c-canvas:#faf9f5; --c-surface-soft:#f5f0e8; --c-card:#efe9de; --c-card-strong:#e8e0d2;
+  --c-dark:#181715; --c-dark-soft:#1f1e1b; --c-on-dark:#faf9f5; --c-on-dark-soft:#a09d96;
+  --shadow-1:0 1px 2px rgba(23,21,15,.05),0 4px 14px rgba(23,21,15,.06);
+  --shadow-2:0 2px 6px rgba(23,21,15,.08),0 18px 44px rgba(23,21,15,.12);
+  --shadow-3:0 30px 80px rgba(23,21,15,.22),0 8px 28px rgba(23,21,15,.14);
+  --r-md:8px; --r-lg:12px; --r-xl:16px; --r-2xl:24px; --r-pill:9999px;
+  --font-serif:'Copernicus','Tiempos Headline',Georgia,'Times New Roman','Noto Serif SC','Songti SC',serif;
+  --font-sans:'StyreneB',Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease-out:cubic-bezier(.22,1,.36,1); --ease-emphasis:cubic-bezier(.16,1,.3,1);
+  --dur-pop:260ms; --dur-section:600ms;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:var(--font-sans);background:var(--c-canvas);color:var(--c-body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.kicker{display:flex;align-items:center;gap:12px;font-size:.76rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--c-primary-active)}
+.kicker::before{content:'';width:26px;height:1.5px;background:var(--c-primary)}
+h1,h2,h3,h4{font-family:var(--font-serif);color:var(--c-ink);font-weight:400;letter-spacing:-.01em}
+.mono{font-family:var(--font-mono)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:48px;padding:0 24px;border-radius:var(--r-pill);font-size:.9rem;font-weight:650;transition:transform var(--dur-pop) var(--ease-out),box-shadow var(--dur-pop) var(--ease-out),background var(--dur-pop),color var(--dur-pop)}
+.btn:hover{transform:translateY(-3px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn svg{width:16px;height:16px;flex:none}
+.btn-primary{background:var(--c-primary);color:#fff;box-shadow:0 8px 22px rgba(204,120,92,.32)}
+.btn-primary:hover{background:var(--c-primary-active);box-shadow:0 14px 32px rgba(169,88,62,.36)}
+.btn-dark{background:var(--c-dark);color:var(--c-on-dark);box-shadow:0 8px 22px rgba(24,23,21,.2)}
+.btn-dark:hover{background:#2a2723}
+.btn-warn{background:linear-gradient(100deg,#b8593f,#c64545);color:#fff;box-shadow:0 8px 22px rgba(198,69,69,.3)}
+.btn-warn:hover{background:linear-gradient(100deg,#a34c35,#ad3a3a)}
+.btn-ghost{background:transparent;color:var(--c-ink);box-shadow:inset 0 0 0 1.5px var(--c-hairline)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--c-primary);color:var(--c-primary-active)}
+.btn-sm{height:36px;padding:0 16px;font-size:.8rem}
+.btn.is-disabled,.btn[aria-disabled="true"]{opacity:.45;pointer-events:none;box-shadow:none}
+.btn-full{width:100%}
+
+/* 背景与导航 */
+.page-bg{position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(900px 520px at 84% -4%,rgba(232,165,90,.18),transparent 62%),
+  radial-gradient(680px 480px at 6% 12%,rgba(144,122,208,.1),transparent 66%),
+  var(--c-canvas)}
+.page-grid{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(38,35,29,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(38,35,29,.045) 1px,transparent 1px);
+  background-size:56px 56px;mask-image:linear-gradient(to bottom,#000 0,transparent 72%)}
+.topbar{position:fixed;inset:0 0 auto;z-index:90;height:64px;background:rgba(250,249,245,.86);backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid var(--c-hairline-soft)}
+.topbar-inner{max-width:1280px;margin:auto;padding:0 28px;height:64px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:11px;font-size:.82rem;font-weight:750;letter-spacing:.12em;color:var(--c-ink)}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#cc785c,#e8a55a)}
+.brand-mark path{stroke:#fff;stroke-width:2.4;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.crumb{margin-left:10px;font-size:.78rem;color:var(--c-muted);display:flex;gap:8px;align-items:center}
+.crumb b{color:var(--c-primary-active);font-weight:600}
+.top-right{margin-left:auto;display:flex;gap:10px;align-items:center}
+.top-link{font-size:.82rem;color:var(--c-muted);padding:8px 10px;border-radius:8px;transition:background .2s,color .2s}
+.top-link:hover{background:var(--c-surface-soft);color:var(--c-ink)}
+.mobile-toggle{display:none;width:38px;height:38px;border-radius:9px;background:var(--c-surface-soft);align-items:center;justify-content:center}
+.mobile-toggle svg{width:18px;height:18px}
+.subnav{position:fixed;top:64px;left:0;right:0;z-index:89;height:54px;background:rgba(250,249,245,.78);backdrop-filter:blur(16px);border-bottom:1px solid var(--c-hairline-soft)}
+.subnav-inner{max-width:1200px;margin:auto;padding:0 32px;height:54px;display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none}
+.subnav-inner::-webkit-scrollbar{display:none}
+.subnav a{white-space:nowrap;font-size:.82rem;color:var(--c-muted);padding:7px 14px;border-radius:999px;transition:background .2s,color .2s,transform .2s}
+.subnav a:hover{background:var(--c-surface-soft);color:var(--c-ink);transform:translateY(-1px)}
+.subnav a.active{background:var(--c-primary-soft);color:var(--c-primary-active);font-weight:650}
+.subnav .nav-dot{margin-left:auto;font-size:.68rem;color:var(--c-muted-soft);font-family:var(--font-mono);white-space:nowrap}
+
+/* Hero */
+.hero{padding:166px 0 74px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:64px;align-items:center}
+.hero h1{font-size:clamp(2.8rem,5.4vw,4.6rem);line-height:1.03;letter-spacing:-.025em;margin:20px 0}
+.hero h1 .accent{color:var(--c-primary-active)}
+.hero-lead{font-size:1.06rem;line-height:1.8;color:var(--c-body);max-width:54ch}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hero-trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;color:var(--c-muted);font-size:.78rem}
+.hero-trust span{display:flex;align-items:center;gap:7px}
+.hero-trust svg{width:14px;height:14px;color:var(--c-teal)}
+.free-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:linear-gradient(100deg,var(--c-primary),var(--c-amber));color:#fff;font-size:.75rem;font-weight:750;letter-spacing:.08em;box-shadow:0 8px 24px rgba(204,120,92,.26)}
+.free-badge svg{width:14px;height:14px}
+.hero-visual{position:relative;min-height:420px}
+.glow-orb{position:absolute;width:360px;height:360px;border-radius:50%;right:30px;top:10px;background:radial-gradient(circle at 35% 35%,rgba(232,165,90,.32),rgba(204,120,92,.08) 58%,transparent 70%);filter:blur(6px);animation:float 9s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(-16px,18px,0)}}
+.release-stack{position:relative;border-radius:var(--r-2xl);padding:26px;background:linear-gradient(150deg,rgba(255,255,255,.94),rgba(245,240,232,.86));border:1px solid rgba(255,255,255,.9);box-shadow:var(--shadow-3);backdrop-filter:blur(10px);transform:rotate(-1.2deg)}
+.release-stack::after{content:'';position:absolute;inset:12px -12px -12px 12px;border-radius:var(--r-2xl);border:1px solid rgba(204,120,92,.22);z-index:-1}
+.stack-head{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--c-hairline-soft);padding-bottom:18px;margin-bottom:16px}
+.stack-head .dotset{display:flex;gap:5px}
+.stack-head .dotset i{width:8px;height:8px;border-radius:50%;background:var(--c-hairline)}
+.stack-head b{font-family:var(--font-mono);font-size:.74rem;color:var(--c-muted);font-weight:500;margin-left:auto}
+.stack-row{display:flex;align-items:center;gap:14px;padding:14px 10px;border-radius:12px;transition:background .2s,transform .2s}
+.stack-row:hover{background:rgba(255,255,255,.8);transform:translateX(4px)}
+.stack-ic{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--c-primary-soft);color:var(--c-primary-active)}
+.stack-ic svg{width:19px;height:19px}
+.stack-row b{display:block;color:var(--c-ink);font-size:.88rem;font-weight:650}
+.stack-row small{display:block;color:var(--c-muted);font-size:.72rem;font-family:var(--font-mono);margin-top:2px}
+.stack-tag{margin-left:auto;font-size:.65rem;padding:4px 9px;border-radius:999px;background:rgba(93,184,114,.14);color:#3f8b57;font-weight:700}
+.stack-tag.warn{background:rgba(212,160,23,.16);color:#96700c}
+.stack-foot{margin-top:16px;padding-top:16px;border-top:1px dashed var(--c-hairline);display:flex;justify-content:space-between;font-size:.72rem;color:var(--c-muted);font-family:var(--font-mono)}
+
+/* 通用 section */
+.section{padding:90px 0;scroll-margin-top:126px}
+.section.tinted{background:linear-gradient(180deg,transparent,rgba(239,233,222,.42),transparent)}
+.section-head{max-width:720px;margin-bottom:38px}
+.section-head h2{font-size:clamp(2rem,3.4vw,2.8rem);line-height:1.14;margin:14px 0}
+.section-head p{font-size:.98rem;line-height:1.8;color:var(--c-muted);max-width:62ch}
+.split-head{display:flex;align-items:flex-end;gap:24px;justify-content:space-between;flex-wrap:wrap}
+.split-head .section-head{margin-bottom:0}
+.section-index{font-family:var(--font-mono);font-size:.72rem;color:var(--c-muted-soft);letter-spacing:.1em}
+
+/* Windows 双卡 */
+.platform-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.release-card{position:relative;border-radius:var(--r-2xl);border:1px solid var(--c-hairline);padding:32px;overflow:hidden;box-shadow:var(--shadow-2);background:var(--c-canvas);transition:transform .5s var(--ease-out),box-shadow .5s var(--ease-out)}
+.release-card:hover{transform:translateY(-6px);box-shadow:0 30px 70px rgba(23,21,15,.15)}
+.release-card.exe{background:linear-gradient(155deg,#1b1917 0%,#28231e 74%);border-color:#3a342c;color:var(--c-on-dark-soft)}
+.release-card.exe h3,.release-card.exe .file-name,.release-card.exe .feature-list b{color:var(--c-on-dark)}
+.release-card.zip{background:linear-gradient(155deg,#fffdf9 0%,#f3ede3 100%)}
+.release-card::before{content:'';position:absolute;width:230px;height:230px;border-radius:50%;right:-70px;top:-90px;background:radial-gradient(circle,rgba(232,165,90,.2),transparent 68%);pointer-events:none}
+.card-top{display:flex;align-items:flex-start;gap:16px;position:relative}
+.card-ic{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--c-primary-soft);color:var(--c-primary-active)}
+.exe .card-ic{background:rgba(255,255,255,.1);color:var(--c-amber)}
+.card-ic svg{width:26px;height:26px}
+.card-num{font-family:var(--font-mono);font-size:.7rem;color:var(--c-muted-soft);letter-spacing:.16em}
+.exe .card-num{color:#827c72}
+.release-card h3{font-size:1.8rem;margin:4px 0 8px}
+.card-sub{font-size:.88rem;line-height:1.7;max-width:48ch}
+.exe .card-sub{color:var(--c-on-dark-soft)}
+.card-badges{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.pill{font-size:.68rem;font-weight:750;letter-spacing:.06em;padding:5px 11px;border-radius:999px;background:var(--c-surface-soft);color:var(--c-body);border:1px solid var(--c-hairline-soft)}
+.exe .pill{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:var(--c-on-dark-soft)}
+.pill.hot{background:linear-gradient(100deg,var(--c-primary),var(--c-amber));color:#fff;border-color:transparent}
+.pill.good{background:rgba(93,184,114,.16);color:#3f8b57;border-color:transparent}
+.exe .pill.good{color:#88d09d}
+.file-box{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.6);border:1px solid var(--c-hairline-soft);margin-bottom:16px}
+.exe .file-box{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}
+.file-box svg{width:18px;height:18px;color:var(--c-primary-active);flex:none}
+.exe .file-box svg{color:var(--c-amber)}
+.file-name{font-family:var(--font-mono);font-size:.76rem;color:var(--c-ink);word-break:break-all}
+.spec-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.spec{min-width:0;padding:12px;border-radius:10px;background:rgba(120,110,95,.06)}
+.exe .spec{background:rgba(255,255,255,.05)}
+.spec b{display:block;color:var(--c-ink);font-size:.84rem;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.exe .spec b{color:var(--c-on-dark)}
+.spec span{display:block;font-size:.66rem;color:var(--c-muted);margin-top:2px}
+.exe .spec span{color:var(--c-on-dark-soft)}
+.feature-list{list-style:none;display:grid;gap:9px;margin:0 0 26px}
+.feature-list li{display:flex;gap:10px;align-items:flex-start;font-size:.82rem;line-height:1.55}
+.feature-list svg{width:15px;height:15px;color:var(--c-teal);flex:none;margin-top:3px}
+.exe .feature-list svg{color:var(--c-amber)}
+.card-note{margin-top:14px;font-size:.73rem;color:var(--c-muted);line-height:1.65}
+.exe .card-note{color:#8d877e}
+
+/* Android */
+.android-layout{display:grid;grid-template-columns:.88fr 1.12fr;gap:24px;align-items:stretch}
+.disclaimer{border-radius:var(--r-2xl);padding:30px;background:linear-gradient(160deg,rgba(198,69,69,.1),rgba(212,160,23,.06));border:1px solid rgba(198,69,69,.24);box-shadow:var(--shadow-1)}
+.disclaimer-top{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+.disclaimer-ic{width:46px;height:46px;border-radius:13px;background:rgba(198,69,69,.14);color:#c64545;display:flex;align-items:center;justify-content:center;flex:none}
+.disclaimer-ic svg{width:23px;height:23px}
+.disclaimer h3{font-size:1.35rem;line-height:1.3}
+.disclaimer .en{font-family:var(--font-mono);font-size:.68rem;color:var(--c-muted);letter-spacing:.08em}
+.disclaimer-lead{font-size:.9rem;line-height:1.75;color:var(--c-body-strong);margin-bottom:16px}
+.disclaimer-lead b{color:#a5473e}
+.disc-list{list-style:none;display:grid;gap:11px}
+.disc-list li{display:flex;gap:10px;font-size:.82rem;line-height:1.65;color:var(--c-body)}
+.disc-list li::before{content:'';width:6px;height:6px;border-radius:50%;background:#c64545;flex:none;margin-top:8px}
+.apk-card{border-radius:var(--r-2xl);padding:32px;background:var(--c-canvas);border:1px solid var(--c-hairline);box-shadow:var(--shadow-2);position:relative;overflow:hidden}
+.apk-card::after{content:'';position:absolute;inset:auto -60px -90px auto;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(143,122,208,.14),transparent 68%)}
+.risk-meter{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+.meter{border-radius:12px;padding:14px;background:var(--c-surface-soft);border:1px solid var(--c-hairline-soft)}
+.meter span{font-size:.68rem;color:var(--c-muted)}
+.meter b{display:block;font-size:.86rem;color:var(--c-ink);margin-top:3px}
+.meter .bar{height:4px;border-radius:99px;background:var(--c-card-strong);margin-top:10px;overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:99px}
+.meter.high .bar i{width:86%;background:#c64545}
+.meter.mid .bar i{width:58%;background:#d4a017}
+.meter.low .bar i{width:34%;background:#5db872}
+.apk-warning{border-radius:12px;padding:13px 15px;background:rgba(198,69,69,.08);border:1px solid rgba(198,69,69,.24);color:#a5473e;font-size:.82rem;line-height:1.65;display:flex;gap:10px;margin-bottom:20px}
+.apk-warning svg{width:16px;height:16px;flex:none;margin-top:3px}
+
+/* 须知 / FAQ */
+.note-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.note-card{padding:26px;border-radius:var(--r-xl);border:1px solid var(--c-hairline);background:rgba(255,255,255,.54);box-shadow:var(--shadow-1)}
+.note-card .num{font-family:var(--font-mono);font-size:.7rem;color:var(--c-primary-active);letter-spacing:.12em}
+.note-card h4{font-size:1.06rem;margin:10px 0}
+.note-card p{font-size:.82rem;line-height:1.7;color:var(--c-muted)}
+.faq-list{border-top:1px solid var(--c-hairline)}
+.faq-item{border-bottom:1px solid var(--c-hairline)}
+.faq-item summary{list-style:none;cursor:pointer;padding:20px 4px;display:flex;align-items:center;gap:14px;font-size:.94rem;color:var(--c-ink);font-weight:600}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:'+';margin-left:auto;font-family:var(--font-mono);color:var(--c-primary-active);font-size:1.1rem;transition:transform .25s}
+.faq-item[open] summary::after{transform:rotate(45deg)}
+.faq-item p{padding:0 4px 20px;font-size:.86rem;line-height:1.8;color:var(--c-muted);max-width:82ch}
+
+/* Footer */
+footer{background:var(--c-dark);color:var(--c-on-dark-soft);padding:58px 0 30px;margin-top:40px}
+.foot-top{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:28px}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap;font-size:.82rem}
+.foot-links a:hover{color:var(--c-amber)}
+.foot-bottom{border-top:1px solid #322d27;padding-top:20px;font-family:var(--font-mono);font-size:.7rem;display:flex;gap:16px;flex-wrap:wrap}
+
+/* 风险确认弹窗 */
+.dl-dialog{border:none;padding:0;margin:auto;border-radius:var(--r-2xl);background:var(--c-canvas);color:var(--c-body);
+  width:min(900px,94vw);max-height:min(94vh,920px);overflow:hidden;box-shadow:var(--shadow-3);
+  display:flex;flex-direction:column;opacity:0;transform:translateY(22px) scale(.98);
+  transition:opacity var(--dur-pop) var(--ease-out),transform var(--dur-pop) var(--ease-out),display var(--dur-pop) allow-discrete,overlay var(--dur-pop) allow-discrete}
+.dl-dialog[open]{opacity:1;transform:translateY(0) scale(1)}
+@starting-style{.dl-dialog[open]{opacity:0;transform:translateY(22px) scale(.98)}}
+.dl-dialog::backdrop{background:rgba(20,18,14,.64);backdrop-filter:blur(8px);opacity:0;transition:opacity var(--dur-pop) allow-discrete,display var(--dur-pop) allow-discrete,overlay var(--dur-pop) allow-discrete}
+.dl-dialog[open]::backdrop{opacity:1}
+@starting-style{.dl-dialog[open]::backdrop{opacity:0}}
+.dlg-scroll{overflow-y:auto;overscroll-behavior:contain}
+.dlg-head{padding:30px 34px 22px;display:flex;gap:16px;align-items:flex-start;border-bottom:1px solid var(--c-hairline-soft)}
+.dlg-ic{width:52px;height:52px;border-radius:15px;background:rgba(198,69,69,.12);color:#c64545;display:flex;align-items:center;justify-content:center;flex:none}
+.dlg-ic svg{width:26px;height:26px}
+.dlg-head h3{font-size:1.6rem;line-height:1.25}
+.dlg-sub{font-family:var(--font-mono);font-size:.74rem;color:var(--c-muted);margin-top:5px}
+.dlg-close{position:absolute;top:18px;right:20px;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--c-muted);background:var(--c-surface-soft);transition:background .2s,color .2s}
+.dlg-close:hover{background:var(--c-card);color:var(--c-ink)}
+.dlg-close svg{width:16px;height:16px}
+.dlg-body{padding:26px 34px 8px}
+.dlg-lead{font-size:.95rem;line-height:1.8;color:var(--c-body-strong);margin-bottom:18px}
+.dlg-lead b{color:#a5473e}
+.dlg-spec{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.dlg-spec span{font-family:var(--font-mono);font-size:.72rem;background:var(--c-surface-soft);border:1px solid var(--c-hairline-soft);padding:5px 11px;border-radius:999px;color:var(--c-body)}
+.dlg-block{margin-bottom:22px}
+.dlg-block h4{font-family:var(--font-sans);font-size:.92rem;font-weight:700;color:var(--c-ink);margin-bottom:10px;display:flex;align-items:center;gap:9px}
+.dlg-block h4::before{content:'';width:3px;height:15px;border-radius:3px;background:var(--c-primary)}
+.dlg-block ul{padding-left:18px;display:grid;gap:8px}
+.dlg-block li{font-size:.84rem;line-height:1.7;color:var(--c-body)}
+.dlg-block li::marker{color:#c64545}
+.dlg-block ol{padding-left:20px;display:grid;gap:8px}
+.dlg-check{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:12px;background:rgba(198,69,69,.06);border:1px solid rgba(198,69,69,.22);margin-bottom:6px;cursor:pointer}
+.dlg-check input{width:18px;height:18px;margin-top:2px;accent-color:#c64545;flex:none;cursor:pointer}
+.dlg-check span{font-size:.84rem;line-height:1.65;color:var(--c-body-strong)}
+.dlg-foot{padding:20px 34px 26px;border-top:1px solid var(--c-hairline-soft);background:var(--c-canvas)}
+.dlg-actions{display:flex;gap:10px;flex-wrap:wrap}
+.dlg-actions .btn{flex:1;min-width:170px}
+.dlg-safe{text-align:center;font-size:.78rem;color:var(--c-muted);margin-top:12px}
+.dlg-safe a{color:var(--c-primary-active);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* 滚动入场 */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity var(--dur-section) var(--ease-out),transform var(--dur-section) var(--ease-out)}
+.reveal.in{opacity:1;transform:translateY(0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media (max-width:980px){
+  .hero-grid,.platform-grid,.android-layout,.note-grid{grid-template-columns:minmax(0,1fr)}
+  .hero{padding-top:148px}
+  .hero-visual{min-height:auto}
+  .release-stack{transform:none}
+  .top-link{display:none}
+  .mobile-toggle{display:flex}
+}
+@media (max-width:620px){
+  .wrap,.topbar-inner,.subnav-inner{padding-left:20px;padding-right:20px}
+  .brand-word{display:none}
+  .crumb{margin-left:0}
+  .hero h1{font-size:2.6rem}
+  .release-card,.apk-card,.disclaimer{padding:24px}
+  .spec-row{grid-template-columns:1fr 1fr}
+  .dlg-head,.dlg-body,.dlg-foot{padding-left:22px;padding-right:22px}
+  .dlg-head h3{font-size:1.32rem}
+  .dlg-close{top:12px;right:12px}
+}
+</style>
+</head>
+<body>
+<div class="page-bg"></div><div class="page-grid"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 29V19h5v-5h4v15M19 29V12h5v17M27 29V21h3v-6h4v14M7 32h26"/></svg><span class="brand-word">SKYLINE VELOCITY</span></a>
+    <div class="crumb">/ <b>下载中心</b></div>
+    <div class="top-right">
+      <a class="top-link" href="index.html">返回官网</a>
+      <a class="btn btn-primary btn-sm" href="#windows-installer">立即下载</a>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="打开导航"><i data-ic="more-menu"></i></button>
+    </div>
+  </div>
+</header>
+<nav class="subnav" aria-label="下载页二级导航">
+  <div class="subnav-inner" id="subnav">
+    <a href="#overview" class="active">下载概览</a>
+    <a href="#windows-installer">Windows 安装包 · exe</a>
+    <a href="#windows-portable">便携版 · zip</a>
+    <a href="#android">Android 预览版 · apk</a>
+    <a href="#notes">下载前须知</a>
+    <a href="#faq">常见问题</a>
+    <span class="nav-dot">OFFICIAL RELEASES</span>
+  </div>
+</nav>
+
+<main>
+<section class="hero" id="overview">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <span class="free-badge"><i data-ic="wand-sparkles"></i>限时免费 · 官方发布</span>
+      <h1>下载<br><span class="accent">Skyline Velocity</span></h1>
+      <p class="hero-lead">选择适合你的获取方式：完整安装、免安装便携，或提前体验 Android 开发者预览版。所有文件均由 GitHub Releases 官方仓库分发，无需注册，也无附加订阅。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#windows-installer"><i data-ic="download"></i>下载 Windows 版</a>
+        <a class="btn btn-ghost" href="#notes"><i data-ic="shield-check"></i>下载前须知</a>
+      </div>
+      <div class="hero-trust">
+        <span><i data-ic="check"></i>限时免费开放</span>
+        <span><i data-ic="shield"></i>GitHub Releases 官方托管</span>
+        <span><i data-ic="hard-drive"></i>数据默认留在本地</span>
+        <span><i data-ic="refresh-cw"></i>版本状态透明标注</span>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="glow-orb"></div>
+      <div class="release-stack">
+        <div class="stack-head"><div class="dotset"><i></i><i></i><i></i></div><b>release_manifest.json</b></div>
+        <div class="stack-row"><div class="stack-ic"><i data-ic="monitor-down"></i></div><div><b>Windows 安装包</b><small>v2.1.2 · setup.exe · 69.7 MB</small></div><span class="stack-tag">推荐</span></div>
+        <div class="stack-row"><div class="stack-ic"><i data-ic="file-archive"></i></div><div><b>Windows 便携包</b><small>v2.1.2 · portable.zip · 108.1 MB</small></div><span class="stack-tag">免安装</span></div>
+        <div class="stack-row"><div class="stack-ic"><i data-ic="smartphone"></i></div><div><b>Android 预览版</b><small>v2.0.0 · preview.apk · 约 125 KB</small></div><span class="stack-tag warn">高风险</span></div>
+        <div class="stack-foot"><span>3 ARTIFACTS AVAILABLE</span><span>SHA VERIFIABLE</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tinted" id="windows">
+  <div class="wrap">
+    <div class="split-head">
+      <div class="section-head reveal"><div class="kicker">Windows · v2.1.2</div><h2>两种获取方式，功能一致</h2><p>安装包与便携包都来自同一正式版本。区别只在部署方式：一个负责注册与快捷方式，一个完全解压即用。</p></div>
+      <div class="section-index reveal">01 / 02</div>
+    </div>
+    <div class="platform-grid">
+      <article class="release-card exe reveal" id="windows-installer">
+        <div class="card-top">
+          <div class="card-ic"><i data-ic="monitor-down"></i></div>
+          <div><div class="card-num">01 · INSTALLER</div><h3>Windows 安装包</h3><p class="card-sub">适合大多数用户。按向导完成安装后，自动创建桌面与开始菜单快捷方式，后续可从系统设置中管理或卸载。</p></div>
+        </div>
+        <div class="card-badges"><span class="pill hot">限时免费</span><span class="pill good">正式版 · 推荐</span><span class="pill">v2.1.2</span><span class="pill">x64</span></div>
+        <div class="file-box"><i data-ic="file-badge"></i><span class="file-name">SkylineVelocity-2.1.2-setup.exe</span></div>
+        <div class="spec-row">
+          <div class="spec"><b>约 69.7 MB</b><span>73,063,811 字节</span></div>
+          <div class="spec"><b>Windows 10/11</b><span>64 位系统</span></div>
+          <div class="spec"><b>安装版</b><span>创建快捷方式</span></div>
+        </div>
+        <ul class="feature-list">
+          <li><i data-ic="check"></i><span>129 项内置能力与 16 个功能模块完整可用</span></li>
+          <li><i data-ic="check"></i><span>包含多内核、扩展生态、本地加密密码库与完整阅读工具链</span></li>
+          <li><i data-ic="check"></i><span>适合长期日常使用，兼容 Windows 10 与 Windows 11</span></li>
+        </ul>
+        <a class="btn btn-primary btn-full" href="https://github.com/skyline-velocity/skyline-velocity.github.io/releases/download/v2.1.2/SkylineVelocity-2.1.2-setup.exe"><i data-ic="download"></i>下载 exe 安装包</a>
+        <p class="card-note">点击后跳转至 GitHub Releases 官方发布页并开始下载；如浏览器拦截，请在下载提示中选择保留文件。</p>
+      </article>
+
+      <article class="release-card zip reveal" id="windows-portable">
+        <div class="card-top">
+          <div class="card-ic"><i data-ic="file-archive"></i></div>
+          <div><div class="card-num">02 · PORTABLE</div><h3>Windows 便携包</h3><p class="card-sub">适合 U 盘携带、临时电脑或多版本隔离。解压即用，不写注册表，也不向系统目录扩散配置。</p></div>
+        </div>
+        <div class="card-badges"><span class="pill hot">限时免费</span><span class="pill good">免安装 · 解压即用</span><span class="pill">v2.1.2</span><span class="pill">zip</span></div>
+        <div class="file-box"><i data-ic="file-archive"></i><span class="file-name">SkylineVelocity-2.1.2-win-x64-portable.zip</span></div>
+        <div class="spec-row">
+          <div class="spec"><b>约 108.1 MB</b><span>113,392,041 字节</span></div>
+          <div class="spec"><b>Windows 10/11</b><span>64 位系统</span></div>
+          <div class="spec"><b>便携版</b><span>不写注册表</span></div>
+        </div>
+        <ul class="feature-list">
+          <li><i data-ic="check"></i><span>与安装包相同的功能范围，无需管理员权限即可运行</span></li>
+          <li><i data-ic="check"></i><span>适合移动办公、公共场所电脑与版本隔离测试</span></li>
+          <li><i data-ic="check"></i><span>解压后直接运行主程序；更新时替换整个目录即可</span></li>
+        </ul>
+        <a class="btn btn-dark btn-full" href="https://github.com/skyline-velocity/skyline-velocity.github.io/releases/download/v2.1.2/SkylineVelocity-2.1.2-win-x64-portable.zip"><i data-ic="download"></i>下载便携包 zip</a>
+        <p class="card-note">压缩包体积更大是因为包含完整运行时依赖；首次启动时解压速度取决于磁盘性能。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="android">
+  <div class="wrap">
+    <div class="section-head reveal"><div class="kicker">Android · v2.0.0</div><h2>Android 开发者预览版</h2><p>这是面向验证与早期体验的预览构建，成熟度与 Windows 正式版不同。请先阅读以下免责说明，再决定是否下载安装。</p></div>
+    <div class="android-layout">
+      <aside class="disclaimer reveal">
+        <div class="disclaimer-top"><div class="disclaimer-ic"><i data-ic="triangle-alert"></i></div><div><h3>免责声明</h3><div class="en">DEVELOPER PREVIEW · NOT FOR DAILY DRIVING</div></div></div>
+        <p class="disclaimer-lead"><b>此为开发者预览版本，有较多严重 bug。</b>当前构建主要用于功能验证、问题收集与早期体验，不建议承担日常主力浏览任务。</p>
+        <ul class="disc-list">
+          <li>可能出现启动失败、闪退、白屏、页面渲染异常或交互无响应。</li>
+          <li>部分桌面端 2.1.x 能力尚未移植，相关入口可能缺失或与桌面端行为不一致。</li>
+          <li>异常退出可能导致浏览数据、表单内容或本地状态丢失，请勿存放重要资料。</li>
+          <li>仅适配 arm64-v8a 与 Android 10 及以上设备；厂商 WebView 差异会影响表现。</li>
+          <li>建议在备用设备安装，并避免设置为默认浏览器。</li>
+          <li>请仅从 GitHub Releases 官方页面获取安装包，不要使用第三方镜像或修改版。</li>
+        </ul>
+      </aside>
+      <article class="apk-card reveal">
+        <div class="card-top"><div class="card-ic"><i data-ic="smartphone"></i></div><div><div class="card-num">03 · DEVELOPER PREVIEW</div><h3>Skyline Velocity for Android</h3><p class="card-sub">v2.0.0 · arm64-v8a · Android 10+。该版本早于桌面端 2.1.2，功能与稳定性均未达到正式版标准。</p></div></div>
+        <div class="card-badges"><span class="pill hot">限时免费</span><span class="pill" style="background:rgba(212,160,23,.16);color:#96700c;border-color:transparent">开发者预览版</span><span class="pill">v2.0.0</span><span class="pill">apk</span></div>
+        <div class="risk-meter">
+          <div class="meter high"><span>稳定性风险</span><b>较高</b><div class="bar"><i></i></div></div>
+          <div class="meter mid"><span>功能完整度</span><b>有限</b><div class="bar"><i></i></div></div>
+          <div class="meter low"><span>推荐场景</span><b>验证体验</b><div class="bar"><i></i></div></div>
+        </div>
+        <div class="file-box"><i data-ic="file-badge"></i><span class="file-name">SkylineVelocity-2.0.0-android.apk</span></div>
+        <div class="apk-warning"><i data-ic="triangle-alert"></i><span>下载前必须确认风险：点击按钮后会打开完整告知与免责说明，阅读并勾选确认后才能继续获取 APK。</span></div>
+        <button class="btn btn-warn btn-full" id="apkDownloadBtn" type="button"><i data-ic="download"></i>查看风险并下载 Android 预览版</button>
+        <p class="card-note">文件大小约 125 KB（128,054 字节），以 GitHub Releases 实际发布文件为准。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section tinted" id="notes">
+  <div class="wrap">
+    <div class="section-head reveal"><div class="kicker">Before You Download</div><h2>下载前须知</h2><p>三步完成获取与校验。Windows 版本可放心作为主力使用；Android 预览版请先确认设备与数据风险。</p></div>
+    <div class="note-grid">
+      <div class="note-card reveal"><div class="num">01 / SOURCE</div><h4>确认官方来源</h4><p>所有按钮均指向 skyline-velocity 组织下的 GitHub Releases。若页面跳转到其他域名或要求输入账号密码，请停止下载。</p></div>
+      <div class="note-card reveal"><div class="num">02 / PICK</div><h4>选择合适版本</h4><p>长期日常使用请选择 Windows 安装包；需要免安装、随身携带或多版本隔离时使用便携包；Android 预览版仅供验证体验。</p></div>
+      <div class="note-card reveal"><div class="num">03 / SAFETY</div><h4>做好数据保护</h4><p>安装前保留重要文件备份。Android 预览版请勿导入密码、证件、财务或不可替代资料，避免在主力设备上启用。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section-head reveal"><div class="kicker">FAQ</div><h2>常见问题</h2><p>关于版本选择、免费策略与 Android 预览版的几件事。</p></div>
+    <div class="faq-list reveal">
+      <details class="faq-item" open><summary>Windows 安装包和便携包有什么区别？</summary><p>两者都是 v2.1.2 正式版，功能一致。安装包会写入系统快捷方式并支持标准卸载流程；便携包解压后即可运行，不写注册表，适合移动携带或隔离测试。</p></details>
+      <details class="faq-item"><summary>“限时免费”是什么意思？</summary><p>当前版本开放免费下载与使用，无需订阅或账号。后续若分发策略发生变化，会以本下载页与官方仓库公告为准；已下载版本的使用方式不受页面文案变化影响。</p></details>
+      <details class="faq-item"><summary>为什么 Android 版本还是 2.0.0？</summary><p>Android 端当前为开发者预览构建，尚未同步桌面端 2.1.x 的全部能力。它用于验证共享层、WebView 与 JS Bridge 的移动端表现，成熟度与桌面正式版不同。</p></details>
+      <details class="faq-item"><summary>Android 预览版可以作为主力浏览器吗？</summary><p>不建议。该构建存在较多已知严重问题，可能影响稳定性、功能可用性与数据完整性。请将它视为试验性构建，重要任务请使用 Windows 正式版或其他稳定浏览器。</p></details>
+      <details class="faq-item"><summary>下载被浏览器拦截怎么办？</summary><p>GitHub Releases 的二进制文件有时会被安全软件提示。请确认地址为 github.com/skyline-velocity/skyline-velocity.github.io/releases/download/v2.1.2/，核对文件名后再选择保留；不要从第三方镜像替换文件。</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top"><div><strong style="color:var(--c-on-dark);font-family:var(--font-serif);font-size:1.2rem">Skyline Velocity</strong><p style="font-size:.82rem;margin-top:6px">为掌控而生的浏览器。多内核、高性能、数据留在本地。</p></div>
+      <div class="foot-links"><a href="index.html">返回官网</a><a href="#windows-installer">Windows 安装包</a><a href="#windows-portable">便携包</a><a href="#android">Android 预览版</a></div></div>
+    <div class="foot-bottom"><span>v2.1.2 · 2026-12 · Skyline Engineering</span><span>GitHub Releases · Official Distribution</span></div>
+  </div>
+</footer>
+
+<dialog class="dl-dialog" id="apkDialog" aria-labelledby="apkDialogTitle">
+  <button class="dlg-close" id="apkDialogClose" type="button" aria-label="关闭弹窗"><i data-ic="x"></i></button>
+  <div class="dlg-scroll">
+    <div class="dlg-head">
+      <div class="dlg-ic"><i data-ic="triangle-alert"></i></div>
+      <div><h3 id="apkDialogTitle">Android 开发者预览版 · 下载前风险确认</h3><div class="dlg-sub">Skyline Velocity for Android · v2.0.0 · Developer Preview</div></div>
+    </div>
+    <div class="dlg-body">
+      <p class="dlg-lead"><b>此为开发者预览版本，有较多严重 bug。</b>该构建用于功能验证与早期体验，不建议作为主力浏览器，也不建议在存储重要数据的设备上安装。请完整阅读以下说明后再决定是否继续。</p>
+      <div class="dlg-spec"><span>v2.0.0</span><span>arm64-v8a</span><span>Android 10+</span><span>约 125 KB</span><span>128,054 字节</span></div>
+      <div class="dlg-block"><h4>一、稳定性与已知现象</h4><ul>
+        <li>可能出现启动失败、意外退出、页面白屏、渲染错位、按钮无响应或长时间卡顿。</li>
+        <li>标签页、下载、历史、设置等状态在异常退出后可能无法完整恢复。</li>
+        <li>不同品牌设备的系统 WebView 版本差异，可能导致同一页面出现不同表现。</li>
+        <li>在内存较低或后台应用较多的设备上，功能异常的概率可能明显增加。</li>
+      </ul></div>
+      <div class="dlg-block"><h4>二、功能与支持范围</h4><ul>
+        <li>当前为 2.0.0，尚未同步桌面端 2.1.x 的新增能力与后续改进。</li>
+        <li>部分功能入口可能缺失、灰置，或点击后无法得到与桌面端一致的结果。</li>
+        <li>扩展、阅读工具、捕获分享与高级隐私能力在移动端的支持范围有限。</li>
+        <li>预览版的反馈以问题定位为主，不承诺与桌面正式版相同的 support 优先级和修复节奏。</li>
+      </ul></div>
+      <div class="dlg-block"><h4>三、数据与设备安全</h4><ul>
+        <li>请勿在预览版中输入或保存密码、身份证号、银行卡、验证码及其他敏感信息。</li>
+        <li>不要将其设为默认浏览器，也不要用于登录重要账号、处理支付或工作关键流程。</li>
+        <li>安装前请备份设备中的重要数据，并确认你理解应用异常可能带来的数据损失。</li>
+        <li>仅从 GitHub Releases 官方发布页获取 APK；不要安装来源不明或被修改过的安装包。</li>
+      </ul></div>
+      <div class="dlg-block"><h4>四、安装与使用建议</h4><ol>
+        <li>优先在备用设备或测试环境安装，避免影响主力手机的日常使用。</li>
+        <li>安装前在系统设置中确认允许来自可信来源的应用安装，并核对文件名为 SkylineVelocity-2.0.0-android.apk。</li>
+        <li>首次启动后仅进行基础功能验证；遇到异常请记录设备型号、系统版本与复现步骤。</li>
+        <li>如需稳定、完整的浏览体验，请改用 Windows 2.1.2 正式版。</li>
+      </ol></div>
+      <label class="dlg-check"><input type="checkbox" id="apkAck"><span>我已阅读并理解上述免责说明，确认当前设备与数据风险可控，并自愿下载、安装和使用该开发者预览版。</span></label>
+    </div>
+    <div class="dlg-foot">
+      <div class="dlg-actions">
+        <button class="btn btn-ghost" id="apkCancelBtn" type="button">暂不下载，返回选择</button>
+        <a class="btn btn-warn is-disabled" id="apkConfirmBtn" aria-disabled="true"><i data-ic="download"></i>我已了解，继续下载 APK</a>
+      </div>
+      <div class="dlg-safe">需要稳定体验？<a id="apkToWindows">改用 Windows 2.1.2 正式版 →</a></div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+const ICONS = {"activity":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-activity\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\" /> </svg> ","app-window":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-app-window\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\" /> <path d=\"M14 4v4\" /> <path d=\"M18 4v4\" /> <path d=\"M2 8h20\" /> </svg> ","arrow-left":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-arrow-left\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m12 19-7-7 7-7\" /> <path d=\"M19 12H5\" /> </svg> ","arrow-right":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-arrow-right\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M5 12h14\" /> <path d=\"m12 5 7 7-7 7\" /> </svg> ","arrow-up-right":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-arrow-up-right\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M7 7h10v10\" /> <path d=\"M7 17 17 7\" /> </svg> ","badge-check":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-badge-check\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76\" /> <path d=\"m16 9-5.5 5.5L8 12\" /> </svg> ","battery-medium":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-battery-medium\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M10 14v-4\" /> <path d=\"M22 14v-4\" /> <path d=\"M6 14v-4\" /> <rect x=\"2\" y=\"6\" width=\"16\" height=\"12\" rx=\"2\" /> </svg> ","book-open":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-book-open\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 5v16\" /> <path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\" /> </svg> ","book-open-text":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-book-open-text\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 5v16\" /> <path d=\"M16 13h2\" /> <path d=\"M16 9h2\" /> <path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\" /> <path d=\"M6 13h2\" /> <path d=\"M6 9h2\" /> </svg> ","bookmark":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-bookmark\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z\" /> </svg> ","building-2":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-building-2\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M10 12h4\" /> <path d=\"M10 8h4\" /> <path d=\"M14 21v-3a2 2 0 0 0-4 0v3\" /> <path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\" /> <path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\" /> </svg> ","check":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-check\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M20 6 9 17l-5-5\" /> </svg> ","chevron-down":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-chevron-down\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m6 9 6 6 6-6\" /> </svg> ","chevron-up":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-chevron-up\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m18 15-6-6-6 6\" /> </svg> ","circle-check":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-circle-check\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m16 9-5.5 5.5L8 12\" /> </svg> ","clock":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-clock\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 6v6l4 2\" /> </svg> ","clock-3":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-clock-3\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 6v6h4\" /> </svg> ","cloud-off":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-cloud-off\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M10.94 5.274A7 7 0 0 1 15.71 10h1.79a4.5 4.5 0 0 1 4.222 6.057\" /> <path d=\"M18.796 18.81A4.5 4.5 0 0 1 17.5 19H9A7 7 0 0 1 5.79 5.78\" /> <path d=\"m2 2 20 20\" /> </svg> ","code-2":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-code-2\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m18 16 4-4-4-4\" /> <path d=\"m6 8-4 4 4 4\" /> <path d=\"m14.5 4-5 16\" /> </svg> ","command":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-command\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3\" /> </svg> ","compass":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-compass\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\" /> </svg> ","copy":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-copy\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" /> <path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" /> </svg> ","corner-down-right":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-corner-down-right\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m15 10 5 5-5 5\" /> <path d=\"M4 4v7a4 4 0 0 0 4 4h12\" /> </svg> ","crop":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-crop\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M6 2v14a2 2 0 0 0 2 2h14\" /> <path d=\"M18 22V8a2 2 0 0 0-2-2H2\" /> </svg> ","database":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-database\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\" /> <path d=\"M3 5v14a9 3 0 0 0 18 0V5\" /> <path d=\"M3 12a9 3 0 0 0 18 0\" /> </svg> ","download":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-download\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 15V3\" /> <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /> <path d=\"m7 10 5 5 5-5\" /> </svg> ","ellipsis":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-ellipsis\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"12\" cy=\"12\" r=\"1\" /> <circle cx=\"19\" cy=\"12\" r=\"1\" /> <circle cx=\"5\" cy=\"12\" r=\"1\" /> </svg> ","eye-off":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-eye-off\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49\" /> <path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\" /> <path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\" /> <path d=\"m2 2 20 20\" /> </svg> ","file-archive":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-file-archive\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M13.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v11.5\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"M8 12v-1\" /> <path d=\"M8 18v-2\" /> <path d=\"M8 7V6\" /> <circle cx=\"8\" cy=\"20\" r=\"2\" /> </svg> ","file-badge":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-file-badge\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M13 22h5a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v3.3\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"m7.69 16.479 1.29 4.88a.5.5 0 0 1-.698.591l-1.843-.849a1 1 0 0 0-.879.001l-1.846.85a.5.5 0 0 1-.692-.593l1.29-4.88\" /> <circle cx=\"6\" cy=\"14\" r=\"3\" /> </svg> ","file-warning":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-file-warning\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" /> </svg> ","folder-open":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-folder-open\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\" /> </svg> ","folders":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-folders\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M20 5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h2.5a1.5 1.5 0 0 1 1.2.6l.6.8a1.5 1.5 0 0 0 1.2.6z\" /> <path d=\"M3 8.268a2 2 0 0 0-1 1.738V19a2 2 0 0 0 2 2h11a2 2 0 0 0 1.732-1\" /> </svg> ","gallery-horizontal-end":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-gallery-horizontal-end\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M2 7v10\" /> <path d=\"M6 5v14\" /> <rect width=\"12\" height=\"18\" x=\"10\" y=\"3\" rx=\"2\" /> </svg> ","gallery-vertical-end":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-gallery-vertical-end\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M7 2h10\" /> <path d=\"M5 6h14\" /> <rect width=\"18\" height=\"12\" x=\"3\" y=\"10\" rx=\"2\" /> </svg> ","gamepad-2":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-gamepad-2\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <line x1=\"6\" x2=\"10\" y1=\"11\" y2=\"11\" /> <line x1=\"8\" x2=\"8\" y1=\"9\" y2=\"13\" /> <line x1=\"15\" x2=\"15.01\" y1=\"12\" y2=\"12\" /> <line x1=\"18\" x2=\"18.01\" y1=\"10\" y2=\"10\" /> <path d=\"M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5\" /> </svg> ","gauge":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-gauge\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m12 14 4-4\" /> <path d=\"M3.34 19a10 10 0 1 1 17.32 0\" /> </svg> ","globe-2":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-globe-2\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M21.54 15H17a2 2 0 0 0-2 2v4.54\" /> <path d=\"M7 3.34V5a3 3 0 0 0 3 3 2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17\" /> <path d=\"M11 21.95V18a2 2 0 0 0-2-2 2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05\" /> <circle cx=\"12\" cy=\"12\" r=\"10\" /> </svg> ","hard-drive":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-hard-drive\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M10 16h.01\" /> <path d=\"M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\" /> <path d=\"M21.946 12.013H2.054\" /> <path d=\"M6 16h.01\" /> </svg> ","history":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-history\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /> <path d=\"M3 3v5h5\" /> <path d=\"M12 7v5l4 2\" /> </svg> ","image":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-image\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" /> <circle cx=\"9\" cy=\"9\" r=\"2\" /> <path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" /> </svg> ","import":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-import\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 3v12\" /> <path d=\"m8 11 4 4 4-4\" /> <path d=\"M8 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4\" /> </svg> ","key":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-key\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m2 21 9.6-9.6\" /> <path d=\"m7.5 15.5 2.3 2.3a1 1 0 0 1 0 1.4l-2.1 2.1a1 1 0 0 1-1.4 0L4 19\" /> <circle cx=\"15.5\" cy=\"7.5\" r=\"5.5\" /> </svg> ","key-round":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-key-round\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\" /> <circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" /> </svg> ","keyboard":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-keyboard\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M10 8h.01\" /> <path d=\"M12 12h.01\" /> <path d=\"M14 8h.01\" /> <path d=\"M16 12h.01\" /> <path d=\"M18 8h.01\" /> <path d=\"M6 8h.01\" /> <path d=\"M7 16h10\" /> <path d=\"M8 12h.01\" /> <rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\" /> </svg> ","languages":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-languages\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m5 8 6 6\" /> <path d=\"m4 14 6-6 2-3\" /> <path d=\"M2 5h12\" /> <path d=\"M7 2h1\" /> <path d=\"m22 22-5-10-5 10\" /> <path d=\"M14 18h6\" /> </svg> ","layers":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-layers\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\" /> <path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\" /> <path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\" /> </svg> ","layout-panel-left":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-layout-panel-left\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect width=\"7\" height=\"18\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\" /> </svg> ","list-checks":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-list-checks\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M13 5h8\" /> <path d=\"M13 12h8\" /> <path d=\"M13 19h8\" /> <path d=\"m3 17 2 2 4-4\" /> <path d=\"m3 7 2 2 4-4\" /> </svg> ","loader":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-loader\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 2v4\" /> <path d=\"m16.2 7.8 2.9-2.9\" /> <path d=\"M18 12h4\" /> <path d=\"m16.2 16.2 2.9 2.9\" /> <path d=\"M12 18v4\" /> <path d=\"m4.9 19.1 2.9-2.9\" /> <path d=\"M2 12h4\" /> <path d=\"m4.9 4.9 2.9 2.9\" /> </svg> ","maximize":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-maximize\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M8 3H5a2 2 0 0 0-2 2v3\" /> <path d=\"M21 8V5a2 2 0 0 0-2-2h-3\" /> <path d=\"M3 16v3a2 2 0 0 0 2 2h3\" /> <path d=\"M16 21h3a2 2 0 0 0 2-2v-3\" /> </svg> ","message-square":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-message-square\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z\" /> </svg> ","monitor":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-monitor\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\" /> <line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\" /> <line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\" /> </svg> ","monitor-down":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-monitor-down\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 13V7\" /> <path d=\"m15 10-3 3-3-3\" /> <rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\" /> <path d=\"M12 17v4\" /> <path d=\"M8 21h8\" /> </svg> ","moon":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-moon\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" /> </svg> ","picture-in-picture-2":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-picture-in-picture-2\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M21 9V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10c0 1.1.9 2 2 2h4\" /> <rect width=\"10\" height=\"7\" x=\"12\" y=\"13\" rx=\"2\" /> </svg> ","pill":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-pill\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7\" /> <path d=\"m8.5 8.5 7 7\" /> </svg> ","play":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-play\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\" /> </svg> ","plus":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-plus\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M5 12h14\" /> <path d=\"M12 5v14\" /> </svg> ","printer":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-printer\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\" /> <path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\" /> <rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\" /> </svg> ","puzzle":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-puzzle\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z\" /> </svg> ","qr-code":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-qr-code\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect width=\"5\" height=\"5\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"5\" height=\"5\" x=\"16\" y=\"3\" rx=\"1\" /> <rect width=\"5\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" /> <path d=\"M21 16h-3a2 2 0 0 0-2 2v3\" /> <path d=\"M21 21v.01\" /> <path d=\"M12 7v3a2 2 0 0 1-2 2H7\" /> <path d=\"M3 12h.01\" /> <path d=\"M12 3h.01\" /> <path d=\"M12 16v.01\" /> <path d=\"M16 12h1\" /> <path d=\"M21 12v.01\" /> <path d=\"M12 21v-1\" /> </svg> ","ratio":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-ratio\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect width=\"12\" height=\"20\" x=\"6\" y=\"2\" rx=\"2\" /> <rect width=\"20\" height=\"12\" x=\"2\" y=\"6\" rx=\"2\" /> </svg> ","refresh-cw":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-refresh-cw\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /> <path d=\"M21 3v5h-5\" /> <path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /> <path d=\"M8 16H3v5\" /> </svg> ","rotate-ccw":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-rotate-ccw\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /> <path d=\"M3 3v5h5\" /> </svg> ","save":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-save\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\" /> <path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\" /> <path d=\"M7 3v4a1 1 0 0 0 1 1h7\" /> </svg> ","scan":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-scan\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M3 7V5a2 2 0 0 1 2-2h2\" /> <path d=\"M17 3h2a2 2 0 0 1 2 2v2\" /> <path d=\"M21 17v2a2 2 0 0 1-2 2h-2\" /> <path d=\"M7 21H5a2 2 0 0 1-2-2v-2\" /> </svg> ","scroll":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-scroll\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M19 17V5a2 2 0 0 0-2-2H4\" /> <path d=\"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3\" /> </svg> ","search":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-search\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m21 21-4.34-4.34\" /> <circle cx=\"11\" cy=\"11\" r=\"8\" /> </svg> ","section":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-section\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M16 5a4 3 0 0 0-8 0c0 4 8 3 8 7a4 3 0 0 1-8 0\" /> <path d=\"M8 19a4 3 0 0 0 8 0c0-4-8-3-8-7a4 3 0 0 1 8 0\" /> </svg> ","settings":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-settings\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" /> </svg> ","shield":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-shield\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /> </svg> ","shield-check":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-shield-check\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /> <path d=\"m9 12 2 2 4-4\" /> </svg> ","sliders-horizontal":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-sliders-horizontal\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M10 5H3\" /> <path d=\"M12 19H3\" /> <path d=\"M14 3v4\" /> <path d=\"M16 17v4\" /> <path d=\"M21 12h-9\" /> <path d=\"M21 19h-5\" /> <path d=\"M21 5h-7\" /> <path d=\"M8 10v4\" /> <path d=\"M8 12H3\" /> </svg> ","smartphone":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-smartphone\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\" ry=\"2\" /> <path d=\"M12 18h.01\" /> </svg> ","snowflake":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-snowflake\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m10 20-1.25-2.5L6 18\" /> <path d=\"M10 4 8.75 6.5 6 6\" /> <path d=\"m14 20 1.25-2.5L18 18\" /> <path d=\"m14 4 1.25 2.5L18 6\" /> <path d=\"m17 21-3-6h-4\" /> <path d=\"m17 3-3 6 1.5 3\" /> <path d=\"M2 12h6.5L10 9\" /> <path d=\"m20 10-1.5 2 1.5 2\" /> <path d=\"M22 12h-6.5L14 15\" /> <path d=\"m4 10 1.5 2L4 14\" /> <path d=\"m7 21 3-6-1.5-3\" /> <path d=\"m7 3 3 6h4\" /> </svg> ","split-square-horizontal":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-split-square-horizontal\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 2v20\" /> <path d=\"M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3\" /> <path d=\"M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3\" /> </svg> ","square":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-square\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /> </svg> ","sun":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-sun\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"12\" cy=\"12\" r=\"4\" /> <path d=\"M12 2v2\" /> <path d=\"M12 20v2\" /> <path d=\"m4.93 4.93 1.41 1.41\" /> <path d=\"m17.66 17.66 1.41 1.41\" /> <path d=\"M2 12h2\" /> <path d=\"M20 12h2\" /> <path d=\"m6.34 17.66-1.41 1.41\" /> <path d=\"m19.07 4.93-1.41 1.41\" /> </svg> ","terminal":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-terminal\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 19h8\" /> <path d=\"m4 17 6-6-6-6\" /> </svg> ","text":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-text\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M21 5H3\" /> <path d=\"M15 12H3\" /> <path d=\"M17 19H3\" /> </svg> ","triangle-alert":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-triangle-alert\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" /> </svg> ","vault":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-vault\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /> <circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" /> <path d=\"m7.9 7.9 2.7 2.7\" /> <circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" /> <path d=\"m13.4 10.6 2.7-2.7\" /> <circle cx=\"7.5\" cy=\"16.5\" r=\".5\" fill=\"currentColor\" /> <path d=\"m7.9 16.1 2.7-2.7\" /> <circle cx=\"16.5\" cy=\"16.5\" r=\".5\" fill=\"currentColor\" /> <path d=\"m13.4 13.4 2.7 2.7\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" /> </svg> ","volume-2":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-volume-2\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\" /> <path d=\"M16 9a5 5 0 0 1 0 6\" /> <path d=\"M19.364 18.364a9 9 0 0 0 0-12.728\" /> </svg> ","wand-sparkles":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-wand-sparkles\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72\" /> <path d=\"m14 7 3 3\" /> <path d=\"M5 6v4\" /> <path d=\"M19 14v4\" /> <path d=\"M10 2v2\" /> <path d=\"M7 8H3\" /> <path d=\"M21 16h-4\" /> <path d=\"M11 3H9\" /> </svg> ","wifi":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-wifi\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 20h.01\" /> <path d=\"M2 8.82a15 15 0 0 1 20 0\" /> <path d=\"M5 12.859a10 10 0 0 1 14 0\" /> <path d=\"M8.5 16.429a5 5 0 0 1 7 0\" /> </svg> ","workflow":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-workflow\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect width=\"8\" height=\"8\" x=\"3\" y=\"3\" rx=\"2\" /> <path d=\"M7 11v4a2 2 0 0 0 2 2h4\" /> <rect width=\"8\" height=\"8\" x=\"13\" y=\"13\" rx=\"2\" /> </svg> ","wrench":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-wrench\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z\" /> </svg> ","x":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-x\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" /> </svg> ","zoom-in":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-zoom-in\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"11\" cy=\"11\" r=\"8\" /> <line x1=\"21\" x2=\"16.65\" y1=\"21\" y2=\"16.65\" /> <line x1=\"11\" x2=\"11\" y1=\"8\" y2=\"14\" /> <line x1=\"8\" x2=\"14\" y1=\"11\" y2=\"11\" /> </svg> ","zoom-out":"<!-- @license lucide-static v1.91.0 - ISC --> <svg class=\"lucide lucide-zoom-out\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"11\" cy=\"11\" r=\"8\" /> <line x1=\"21\" x2=\"16.65\" y1=\"21\" y2=\"16.65\" /> <line x1=\"8\" x2=\"14\" y1=\"11\" y2=\"11\" /> </svg> "};
+
+const DETAILS = {
+"more-menu":{icon:"gallery-horizontal-end",title:"「更多」扩散式全平铺",sub:"侧栏底部 · 竖排三点按钮 · Alt+M 唤起 · Esc 退出",
+lead:"<b>不是弹出悬空菜单</b>：点击后，所有功能项在侧栏内部以按钮圆心为原点做圆形扩散展开，一次性平铺出来，临时遮住实时活动与下方快捷区，只保留最顶部的后退、前进、刷新、停止与地址栏。",
+specs:[["布局","两列栅格 × 五组分区：标签页、阅读与工具、开发者工具、内容与数据、系统"],["密度","每项单行 28px 高，配图标与文字标签；整块内容高度 557px"],["容量","共 29 项，在 1280×700 窗口下依然一屏装完、不需要滚动"],["出口","顶部吸顶标题「全部功能」+ 圆形关闭按钮；触发按钮被菜单覆盖，因此菜单必须自带出口"]],
+list:["五组 29 项：标签页 4 项、阅读与工具 8 项、开发者工具 1 项、内容与数据 8 项、系统 8 项","支持 Esc 退出与 Alt+M 唤起两条路径","设计上刻意让触发按钮被菜单覆盖——「点了没反应」最常见来源就是没有出口"],
+shot:"__SHOT_02__",related:["topbar-split","find-bar","live-activity"]},
+"topbar-split":{icon:"layout-panel-left",title:"顶栏等分与标题区",sub:"四个固定点 · 弹性系数而非写死宽度",
+lead:"顶栏只保留四个固定点：左侧的<b>侧栏缩放按钮</b>、中间的<b>网页标题区与标签条</b>、右侧的<b>添加网页按钮</b>，以及<b>最小化 / 最大化 / 关闭</b>三个窗口控制。",
+specs:[["等分算法","标签容器的伸展系数等于当前标签数：一个标签占满，三个标签时三等分"],["自适应","新增或关闭标签时等分关系自动重算，不需要额外布局代码"],["窄窗保护","标签自动压缩文字长度，但不会挤压标题区到不可读"]],
+list:["不使用固定像素宽度，全部由 flex 伸展系数推导","换窗口尺寸、换缩放比例时布局自行收敛","窗口控制三键固定在右上角，行为与系统一致"],
+shot:"__SHOT_01__",related:["more-menu","ratio-drag"]},
+"live-activity":{icon:"activity",title:"实时活动",sub:"侧栏下半部 · 按可解释的相关性打分动态排序",
+lead:"侧栏下半部展示下载进度、缓存占用、网络状态、时钟等条目。它<b>不是固定顺序</b>，而是按相关性打分动态排序，每 2.6 秒重算一次，重排使用位置变换动画，卡片不会突然跳动。",
+specs:[["告警","70 分：异常与需要立即处理的条目"],["加载中","60 分：正在加载的页面"],["下载中","55 分：进行中的下载"],["亲和加权","当前站点的相关条获得加权；最近 45 秒内点击过的条目按时间衰减加分"],["重排","每 2.6s 重算排序，位置变换动画过渡"]],
+list:["得分规则清晰可见，不做暗箱推荐","重排动画基于 FLIP 位置变换，无跳变","在实验室里每 2.6 秒可以看到一次真实重排"],
+shot:"__SHOT_06__",related:["ratio-drag","more-menu"]},
+"ratio-drag":{icon:"sliders-horizontal",title:"实时活动与比例调节",sub:"分隔条拖动 · 10% – 85% · 松手写入设置",
+lead:"实时活动与上方功能区的垂直比例可拖动：分隔条位于两者之间，拖动时<b>实时比例即时生效</b>，松手后写入设置持久化，取值范围限制在 10% 到 85%。",
+specs:[["下限","10%：功能区始终可用"],["上限","85%，且不是写死的百分比——按「功能区固定部分实测高度」动态计算"],["下限计算","内核芯片、八个快捷项、查找/游戏/更多一行、品牌署名，四块高度之和即功能区不可压缩的下限"],["持久化","松手写入设置，下次启动恢复"]],
+list:["在实验室里上下拖动分隔条即可手感验证","上限随窗口高度、紧凑模式、字号变化自动重算","功能：放大、缩小、重置比例同属系统分组"],
+shot:"__SHOT_01__",related:["live-activity","settings"]},
+"find-bar":{icon:"search",title:"页内查找",sub:"长在侧栏内部 · 计数来自内核事件 · 三条退出路径",
+lead:"页内查找栏同样长在侧栏内部，位于地址栏下方。它包含输入框、<b>当前命中 / 总命中计数</b>、上一个、下一个与关闭按钮。计数来自内核的页内查找事件，输入即时返回真实结果。",
+specs:[["示例","在示例页搜索 “domain” 显示 1/2：共两处、当前第一处"],["退出路径一","点击关闭按钮"],["退出路径二","按 Esc"],["退出路径三","清空输入后再次按 Esc"]],
+list:["永不覆盖网页内容——查找栏是侧栏的HTML层","上下跳转按钮按命中顺序循环","实验室中输入任意文本可实时看到真实计数"],
+shot:"__SHOT_03__",related:["address-bar","more-menu"]},
+"address-bar":{icon:"globe-2",title:"地址栏与内核指示",sub:"左侧固定内核芯片 · 点击切换 · 支持网址与搜索词",
+lead:"地址栏支持直接输入网址或搜索词，回车后按<b>设置中的搜索引擎</b>构造请求；地址栏左侧固定显示当前标签所用内核，点击可切换。",
+specs:[["双模输入","直接输入网址，或输入搜索词走搜索引擎构造"],["内核可见","左侧芯片实时显示当前标签所用内核"],["可切换","点击芯片即可为该标签切换内核，立即生效"]],
+list:["内核切换结果在地址栏左侧始终可见","自动匹配命中时芯片会同步更新","与「多内核」能力组共享同一分派入口"],
+shot:"__SHOT_01__",related:["multi-engine","find-bar"]},
+"tab-lifecycle":{icon:"app-window",title:"标签页生命周期",sub:"独立视图 · 独立会话分区 · 冻结与恢复",
+lead:"每个标签页对应一个独立的网页视图与独立的会话分区，<b>Cookie、本地存储、缓存互不串台</b>。标签支持新建、关闭、切换、复制、静音与恢复最近关闭。",
+specs:[["隔离","每标签独立 BrowserView 与独立会话分区"],["恢复","恢复最近关闭保留原始 URL 与标题"],["冻结","后台标签可被冻结：保留页面状态、释放渲染资源，切回时恢复"],["收尾","关闭最后一个标签即关闭窗口，行为与主流浏览器一致"]],
+list:["新建与无痕新建分离，无痕标签不进历史","标签标题随页面标题实时更新，加载中显示进度指示","复制标签用于对照场景，与原标签共享外观设置但不共享会话"],
+shot:"__SHOT_01__",related:["split-view","freeze"]},
+"split-view":{icon:"split-square-horizontal",title:"分屏预览",sub:"左右各半 · 独立滚动独立交互 · 不占用额外窗口",
+lead:"分屏把两个标签并排显示在同一窗口内，左右各占一半，两个页面<b>独立滚动、独立交互</b>。触发后主视图与副视图各自获得正确的边界，窗口缩放时同步重算。",
+specs:[["价值","对照：同一文档的两个版本、同一系统的两个页面、原文与译文并排"],["成本","不占用额外窗口，也不依赖系统级窗口平铺"],["退出","取消分屏后副视图释放，主视图恢复满宽"]],
+list:["分屏中的两个视图各自拥有独立会话分区","缩放窗口时分屏边界同步重算","是「视图 view」能力组的两项能力之一（分屏 / 取消分屏）"],
+shot:"__SHOT_08__",related:["tab-lifecycle","multi-engine"]},
+"multi-engine":{icon:"layers",title:"内核切换与自动匹配",sub:"按域名或路径片段为键 · 命中即切换 · 地址栏可见",
+lead:"产品内置多内核概念：默认使用 Chromium 内核，也可以为特定站点指定外部内核，并按规则自动匹配。规则以<b>域名或路径片段</b>为键，命中即切换，切换结果在地址栏左侧可见。",
+specs:[["列出内核","返回可用内核清单与当前可用状态"],["为标签指定","仅影响该标签，立即生效"],["设置默认","影响后续新建标签"],["自动匹配","按站点规则命中后切换，规则可增删"],["内核探测","检测外部内核是否可调用，不可用则明确降级"]],
+list:["每个标签可以单独指定内核，也可以设置全局默认内核","内核不可用时明确降级而不是静默失败","共 6 项内核能力登记在 engine 分组"],
+shot:"__SHOT_01__",related:["address-bar","registry"]},
+"bookmarks":{icon:"bookmark",title:"书签",sub:"添加 / 删除 / 列出 / 搜索 / 标准 JSON 导入导出",
+lead:"书签支持添加、删除、列出、搜索与导入导出，导入导出为<b>标准 JSON</b>，可与其它工具交换。在侧栏面板内以列表呈现，点击即在新标签打开。",
+specs:[["五项操作","添加、删除、列出、搜索、导入导出"],["格式","标准 JSON，字段通用"],["呈现","侧栏列表面板，点击新标签打开"]],
+list:["与集锦分工不同：书签是「我要常去的地方」","启动时可随数据导出整体迁移","能力 ID 注册在 bookmark 分组（6 项）"],
+shot:"__SHOT_02__",related:["history","collections"]},
+"history":{icon:"history",title:"历史记录",sub:"访问时间倒序 · 标题 / URL / 时间三要素",
+lead:"历史按访问时间倒序记录<b>标题、URL 与时间</b>，支持搜索、单条删除与整体清空。与书签共用侧栏面板体系。",
+specs:[["记录","标题 + URL + 访问时间"],["操作","搜索、单条删除、整体清空"],["例外","无痕标签的访问不进历史"]],
+list:["按时间倒序排列，最近的总在最前","搜索同样命中标题与 URL","数据清除支持按时间区间限定清理历史"],
+shot:"__SHOT_02__",related:["bookmarks","incognito"]},
+"collections":{icon:"folders",title:"集锦",sub:"按主题收集网页的容器 · 正在做的这件事",
+lead:"集锦是按主题收集网页的容器。可以新建集锦、重命名、删除，把当前页面或任意链接加入指定集锦，也可以从集锦中移除条目或<b>一键打开整组</b>。",
+specs:[["解决的问题","研究一个主题时标签越开越多"],["用法","把链接按主题固定下来，标签可以随时关掉，资料不会丢"],["分工","书签是「我要常去的地方」，集锦是「我正在做的这件事」"]],
+list:["允许临时、允许成组打开、允许整组删除","七项能力：列出、新建、重命名、删除、加入、移除条目、打开整组","「加入集锦」独立成项，可从任意链接上下文触发"],
+shot:"__SHOT_02__",related:["bookmarks","downloads"]},
+"downloads":{icon:"download",title:"下载中心",sub:"独立标签页 · 八类筛选 · 六类动作 · 文件名三级推导",
+lead:"下载中心是一个独立标签页，顶部是类型筛选条：<b>全部、文档、图片、视频、音频、压缩包、程序、其他</b>，每类带实时计数；列表按日期分组，每条记录显示文件名、来源站点、大小、进度与状态。",
+specs:[["六类动作","打开文件、打开所在文件夹、暂停、继续、取消、重试"],["命名顺序","先取 URL 路径末段 → 按响应 MIME 补扩展名 → 最后才回退到主机名派生名"],["修复重点","主机名派生不再把 .com 误判为已有扩展名；旧 download.htm 记录启动时按原始 URL 重新校正"]],
+list:["真暂停、真重试，绝不做样子货","十条下载能力登记在 download 分组","筛选计数随列表实时更新"],
+shot:"__SHOT_04__",related:["live-activity","migrate"]},
+"translate-page":{icon:"languages",title:"整页翻译",sub:"双语渲染 · 原文不删除 · 主备通道回退",
+lead:"整页翻译采用<b>双语渲染</b>：在每个原文段落下方插入译文段落，原文不删除，读者可以逐段比对。翻译服务先走主通道，失败时回退到备用通道，并按页面脚本<b>自动探测源语言</b>，避免把源语言猜错导致返回错误提示文本。",
+specs:[["呈现","右下角状态气泡：写明翻译段数与目标语言，并提供「移除译文」按钮"],["语言","目标语言在设置中可改，默认简体中文"],["失败提示","网络受限只能翻译部分段落时，界面明确提示失败原因"]],
+list:["原文段落永远保留，可随时一键回到原文","双语对照适合学习与校对场景","与「翻译选中」共享同一翻译服务通道"],
+shot:"__SHOT_09__",related:["translate-selection","reader"]},
+"translate-selection":{icon:"message-square",title:"选中翻译",sub:"选中文本直接翻译 · 浮层保留原文对照",
+lead:"选中文本后可直接翻译，结果以浮层呈现，<b>保留原文可对照</b>。与整页翻译共用主备通道与源语言自动探测逻辑。",
+specs:[["触发","选中文本后的快捷操作"],["结果","浮层呈现，原文与译文同屏"],["探测","按页面脚本自动探测源语言"]],
+list:["浮层不遮挡选区本身","适合快速理解单句与术语","「两种翻译」是 tool 能力组的正式成员"],
+shot:"__SHOT_09__",related:["translate-page","tts"]},
+"tts":{icon:"volume-2",title:"朗读",sub:"系统语音合成 · 按段落切分 · 滚动跟随",
+lead:"朗读使用<b>系统语音合成</b>，在页面内注入播放控制，支持播放、暂停与停止，语速在设置中可调。",
+specs:[["切分","按段落切分，长文不会因为单段过长而卡顿"],["跟随","页面滚动会跟随当前朗读段落"],["控制","播放 / 暂停 / 停止，语速可调"]],
+list:["朗读期间页面平滑滚动，视线不脱节","控制条注入在页面内，不占用网页状态","Alt+L 一键开启"],
+shot:"__SHOT_07__",related:["reader","translate-page"]},
+"reader":{icon:"book-open-text",title:"沉浸式阅读器",sub:"正文重排 · 默认字号 19px · 正文宽度 720px",
+lead:"阅读器把网页正文抽取出来重新排版：去掉导航、广告、侧栏与评论区，只保留标题、正文与必要图片，正文使用适合长读的字号与行宽，默认<b>字号 19px、正文宽度 720px</b>，两者都可调。",
+specs:[["适用","新闻、博客、文档类页面"],["边界","对以交互为主的应用页会明确提示不支持，而不是硬排版出一个残缺页面"],["可调","字号与行宽均可在阅读器工具条中调整"]],
+list:["抽取出正文后视觉噪音清零","工具条常驻：字号、宽度、退出","做不到的部分说清楚——交互页显式拒绝"],
+shot:"__SHOT_07__",related:["tts","translate-page"]},
+"pip":{icon:"picture-in-picture-2",title:"画中画",sub:"原生接口 · 系统级小窗 · 切标签不影响播放",
+lead:"画中画把页面中的视频弹出为<b>系统级小窗</b>，始终浮于其它窗口之上，可拖动、可缩放、可暂停，主窗口切换标签不影响播放。",
+specs:[["接口","调用浏览器原生的画中画接口"],["兼容","对支持该接口的视频站点直接生效"],["独立性","主窗口行为不影响小窗播放"]],
+list:["看视频的同时查资料、写笔记","小窗始终置顶于其它窗口之上","Alt+V 快速唤起"],
+shot:"__SHOT_08__",related:["reader","freeze"]},
+"shot-full":{icon:"gallery-vertical-end",title:"整页长截图",sub:"超出视口捕获 · 不受滚动位置限制 · 无拼接缝",
+lead:"整页长截图通过内核的<b>「超出视口捕获」能力</b>一次性抓取完整页面，不受滚动位置限制，长页面不会出现拼接缝。",
+specs:[["范围","完整文档高度"],["典型场景","保存长文、长表格、聊天记录"],["落盘","直接保存 PNG，路径在设置中可见"]],
+list:["Ctrl+Shift+S 快速触发","成功后弹出提示并可打开所在文件夹","极长页面（超过约 2 万像素）分段处理，可能轻微接缝"],
+shot:"__SHOT_03__",related:["shot-region","shot-viewport"]},
+"shot-region":{icon:"crop",title:"区域截图",sub:"框选模式 · 按物理像素裁切",
+lead:"区域截图进入框选模式，用户拖出矩形后<b>按物理像素裁切</b>。只截一段图表或一段代码时，这是最合适的粒度。",
+specs:[["范围","用户框选的矩形"],["精度","按物理像素裁切，不经过缩放失真"],["触发","Ctrl+Shift+X"]],
+list:["框选时实时显示尺寸","只截需要的部分，省去后期裁剪","截图落盘为 PNG"],
+shot:"__SHOT_03__",related:["shot-full","shot-viewport"]},
+"shot-viewport":{icon:"scan",title:"可视区截图",sub:"只抓当前屏幕内容 · 速度最快",
+lead:"可视区截图只抓当前屏幕内容，<b>速度最快</b>，适合快速留证。三种截图都直接落盘为 PNG，保存路径在设置中可见，成功后弹出提示并可打开所在文件夹。",
+specs:[["范围","当前视口"],["速度","三种粒度中最快"],["留证","快速保存当前画面"]],
+list:["三种截图共享同一套落盘与提示逻辑","「三种捕获」是 tool 能力组的正式成员","截图保存后可一键打开所在文件夹"],
+shot:"__SHOT_03__",related:["shot-full","qr-share"]}
+};
+document.querySelectorAll('[data-ic]').forEach(el=>{const n=el.getAttribute('data-ic');if(ICONS[n])el.innerHTML=ICONS[n];});
+
+const revealObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revealObs.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4*70)+'ms';revealObs.observe(el)});
+
+const navLinks=[...document.querySelectorAll('#subnav a')];
+const sections=navLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const navObs=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}})
+},{rootMargin:'-30% 0px -58% 0px'});
+sections.forEach(s=>navObs.observe(s));
+navLinks.forEach(a=>a.addEventListener('click',()=>{navLinks.forEach(x=>x.classList.remove('active'));a.classList.add('active')}));
+document.getElementById('mobileToggle').addEventListener('click',()=>{document.getElementById('subnav').scrollBy({left:240,behavior:'smooth'})});
+
+const APK_URL='https://github.com/skyline-velocity/skyline-velocity.github.io/releases/download/v2.1.2/SkylineVelocity-2.0.0-android.apk';
+const dlg=document.getElementById('apkDialog');
+const ack=document.getElementById('apkAck');
+const confirm=document.getElementById('apkConfirmBtn');
+async function openApkDialog(){
+  ack.checked=false; updateConfirm();
+  if(typeof dlg.showModal==='function') dlg.showModal(); else dlg.setAttribute('open','');
+  document.body.style.overflow='hidden';
+}
+function closeApkDialog(){
+  if(typeof dlg.close==='function') dlg.close(); else dlg.removeAttribute('open');
+  document.body.style.overflow='';
+}
+function updateConfirm(){
+  confirm.classList.toggle('is-disabled',!ack.checked);
+  confirm.setAttribute('aria-disabled',ack.checked?'false':'true');
+  if(ack.checked) confirm.setAttribute('href',APK_URL); else confirm.removeAttribute('href');
+}
+ack.addEventListener('change',updateConfirm);
+document.getElementById('apkDownloadBtn').addEventListener('click',openApkDialog);
+document.getElementById('apkDialogClose').addEventListener('click',closeApkDialog);
+document.getElementById('apkCancelBtn').addEventListener('click',closeApkDialog);
+confirm.addEventListener('click',()=>{if(ack.checked)closeApkDialog()});
+document.getElementById('apkToWindows').addEventListener('click',()=>{closeApkDialog();location.href='index.html#download'});
+dlg.addEventListener('click',e=>{const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeApkDialog()});
+dlg.addEventListener('close',()=>{document.body.style.overflow=''});
+</script>
+</body>
+</html>

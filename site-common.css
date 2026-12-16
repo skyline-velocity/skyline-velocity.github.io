@@ -112,6 +112,29 @@
 .vd-meta{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 26px}
 .vd-meta span{font-family:var(--vh-font-mono);font-size:.7rem;padding:5px 11px;border-radius:999px;background:var(--vh-surface);border:1px solid var(--vh-hairline-soft);color:var(--vh-muted)}
 
+/* ---------- Skyline Feedback System: press state + ripple ---------- */
+.sk-ripple{position:absolute;border-radius:50%;pointer-events:none;transform:scale(0);opacity:.28;
+  background:radial-gradient(circle,currentColor 0%,currentColor 60%,transparent 72%);
+  animation:sk-ripple .6s var(--vh-ease) forwards;z-index:1}
+@keyframes sk-ripple{to{transform:scale(1);opacity:0}}
+.vh-mini-btn,.ver-tab,.feature-chip{position:relative;overflow:hidden}
+.vh-mini-btn:active:not(.vh-disabled),.ver-tab:active,.feature-chip:active{transform:scale(.96)}
+.btn{position:relative;overflow:hidden}
+.btn:active:not(.vh-disabled){transform:scale(.975)}
+
+/* Toast zone for shared pages (homepage has its own .toast) */
+.sk-toast-zone{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);z-index:1000;
+  display:flex;flex-direction:column;gap:10px;align-items:center;pointer-events:none}
+.sk-toast{background:var(--vh-dark);color:var(--vh-on-dark);border-radius:11px;padding:12px 20px;
+  font-size:.84rem;line-height:1.4;box-shadow:0 18px 44px rgba(23,21,15,.28);max-width:min(520px,90vw);
+  border:1px solid rgba(255,255,255,.1);opacity:0;transform:translateY(16px) scale(.96);
+  transition:opacity .28s var(--vh-ease),transform .28s var(--vh-ease)}
+.sk-toast.in{opacity:1;transform:none}
+
+/* Version badge state */
+.pill.is-history{background:rgba(198,69,69,.1);color:#a5473e;border-color:rgba(198,69,69,.22)}
+.hist-badge.is-current{background:rgba(93,184,114,.12);color:#3f8b57;border-color:rgba(93,184,114,.28)}
+
 @media (max-width:820px){
   .vh-cols,.vh-icon-panel{grid-template-columns:minmax(0,1fr)}
   .vh-icon-img{width:140px;height:140px}

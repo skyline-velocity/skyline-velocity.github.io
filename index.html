@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skyline Velocity · 为掌控而生的浏览器</title>
 <meta name="description" content="Skyline Velocity · 多内核、高性能、数据留在本地的现代浏览器。Windows 正式版限时免费下载，提供 exe 安装包与免安装便携包。">
+<link rel="icon" type="image/svg+xml" href="assets/site/app-icon.svg">
+<link rel="icon" type="image/png" href="assets/site/app-icon.png">
 <link rel="stylesheet" href="site-common.css">
 <link rel="preload" as="image" href="assets/site/shot-12.webp">
 <style>
@@ -96,7 +98,8 @@ h1,h2,h3{font-family:var(--font-serif);color:var(--c-ink);font-weight:400;letter
 .topnav.scrolled{background:color-mix(in srgb,var(--c-canvas) 82%,transparent);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 1px 0 var(--c-hairline-soft),0 12px 34px rgba(23,21,15,.06)}
 .nav-inner{max-width:1280px;margin:0 auto;padding:0 28px;height:64px;display:flex;align-items:center;gap:20px;flex-wrap:nowrap}
 .brand{display:flex;align-items:center;gap:11px;font-weight:700;color:var(--c-ink);font-size:.98rem;letter-spacing:-.01em;flex:none;white-space:nowrap}
-.brand-mark{width:34px;height:34px;flex:none}
+.brand-mark{width:34px;height:34px;flex:none;border-radius:10px;object-fit:cover;transition:transform var(--dur-state) var(--ease-out)}
+.brand:hover .brand-mark{transform:rotate(-6deg) scale(1.06)}
 .brand-word{font-weight:800;letter-spacing:.14em;font-size:.92rem}
 .brand em{font-style:normal;color:var(--c-muted-soft);font-weight:500;font-size:.72rem;letter-spacing:.14em;margin-left:2px}
 .ver-badge{font-size:.66rem;font-weight:700;letter-spacing:.1em;color:var(--c-primary-active);background:var(--c-primary-soft);border-radius:var(--r-pill);padding:4px 10px}
@@ -668,7 +671,7 @@ footer .brand-mark{box-shadow:none}
 <header class="topnav" id="topnav">
   <div class="nav-inner">
     <a class="brand" href="#top" data-scroll>
-      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="skylineG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#cc785c"/><stop offset="1" stop-color="#e8a55a"/></linearGradient></defs><rect x="1" y="1" width="38" height="38" rx="10" fill="url(#skylineG)"/><path d="M7 29 V19 h5 v-5 h4 v15 M19 29 V12 h5 v17 M27 29 V21 h3 v-6 h4 v14" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M7 32 H33" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".55"/></svg>
+      <img class="brand-mark" src="assets/site/app-icon.png" alt="Skyline Velocity 图标">
       <span class="brand-word">SKYLINE VELOCITY</span>
     </a>
     <nav class="nav-links" id="navLinks">
@@ -780,9 +783,9 @@ footer .brand-mark{box-shadow:none}
       <img class="vh-icon-img" src="assets/site/app-icon.png" alt="Skyline Velocity v2.4 新桌面图标">
       <div>
         <div class="vh-kicker">Skyline Icon Refresh · v2.4</div>
-        <h3>桌面图标焕新</h3>
-        <p>奶油白圆角底、暖棕到深咖啡的定制 S 单字标，右上角开口的克制虹彩轨道弧与四芒星微光。新图标已覆盖 exe、安装器、卸载器、快捷方式与应用内侧栏品牌位。</p>
-        <div class="vh-icon-chips"><span>ICO 7 档</span><span>PNG 512</span><span>exe metadata 2.4.0</span><span>MD3 cream</span></div>
+        <h3>图标焕新 · 从桌面到官网</h3>
+        <p>奶油白圆角底、暖棕到深咖啡的定制 S 单字标，右上角开口的克制虹彩轨道弧与四芒星微光。新图标已覆盖 exe、安装器、卸载器、快捷方式与应用内侧栏品牌位——<b>官网同样同步焕新</b>：顶部品牌标识、浏览器标签页图标（favicon）与本页所有下载入口，均已统一为这一枚新 S 标，桌面与网页端从此共用一套视觉语言。</p>
+        <div class="vh-icon-chips"><span>ICO 7 档</span><span>PNG 512</span><span>exe metadata 2.4.0</span><span>官网品牌位同步</span><span>favicon 同步</span><span>MD3 cream</span></div>
       </div>
     </div>
     <div style="margin-top:24px;text-align:center"><a class="btn btn-ghost" href="versions.html">查看完整版本历史 →</a></div>
@@ -1465,7 +1468,7 @@ footer .brand-mark{box-shadow:none}
   <div class="wrap">
     <div class="cols">
       <div>
-        <a class="brand" href="#top" data-scroll style="color:var(--c-on-dark)"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="skylineG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#cc785c"/><stop offset="1" stop-color="#e8a55a"/></linearGradient></defs><rect x="1" y="1" width="38" height="38" rx="10" fill="url(#skylineG)"/><path d="M7 29 V19 h5 v-5 h4 v15 M19 29 V12 h5 v17 M27 29 V21 h3 v-6 h4 v14" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M7 32 H33" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".55"/></svg><span class="brand-word">SKYLINE VELOCITY</span></a>
+        <a class="brand" href="#top" data-scroll style="color:var(--c-on-dark)"><img class="brand-mark" src="assets/site/app-icon.png" alt="Skyline Velocity 图标"><span class="brand-word">SKYLINE VELOCITY</span></a>
         <p style="font-size:.84rem;line-height:1.8;max-width:34ch">为掌控而生的浏览器。多内核、高性能、数据留在本地。</p>
       </div>
       <div>

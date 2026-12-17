@@ -750,7 +750,7 @@ footer .brand-mark{box-shadow:none}
       <h1 class="h-display reveal">为<span class="accent">掌控</span>而生<br>的浏览器</h1>
       <p class="lead reveal">多内核、高性能、数据留在本地。Skyline Velocity 把常用功能收进一条清晰的侧栏，把每一个动作交还到你手里——快、稳、由你掌控。</p>
       <div class="hero-cta reveal">
-        <a class="btn btn-primary" href="https://github.com/skyline-velocity/skyline-velocity.github.io/releases/download/v2.6.0/SkylineVelocity-2.6.0-setup.exe" target="_blank" rel="noopener"><i data-ic="download" style="width:16px;height:16px"></i>下载 Windows 版</a>
+        <a class="btn btn-primary" data-release-download="installer" href="https://github.com/skyline-velocity/skyline-velocity.github.io/releases/download/v2.6.0/SkylineVelocity-2.6.0-setup.exe" target="_blank" rel="noopener"><i data-ic="download" style="width:16px;height:16px"></i>下载 Windows 版</a>
         <a class="btn btn-ghost" href="download.html"><i data-ic="layout-panel-left" style="width:15px;height:15px"></i>查看全部版本</a>
       </div>
       <div class="hero-stats reveal">
@@ -1075,8 +1075,8 @@ footer .brand-mark{box-shadow:none}
     <div class="hist-body">
       <div class="hist-warning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg><span>你正在下载历史版本。该版本已被后续版本取代，可能缺少后续新增能力、修复与安全改进；请确认你确实需要此版本用于兼容性验证、版本回退或功能对比。</span></div>
       <div class="hist-cols">
-        <div class="hist-block"><h4>此版本升级点</h4><ul id="histHighlights"></ul></div>
-        <div class="hist-block issues"><h4>已知问题与历史局限</h4><ul id="histIssues"></ul></div>
+        <div class="hist-block"><h4 id="histHlHeading">此版本升级点</h4><ul id="histHighlights"></ul></div>
+        <div class="hist-block issues"><h4 id="histIssHeading">已知问题与历史局限</h4><ul id="histIssues"></ul></div>
       </div>
       <div class="hist-files" id="histFiles"></div>
       <label class="hist-check"><input type="checkbox" id="histAck"><span>我已阅读并理解上述升级点、已知问题与历史局限，确认需要下载该历史版本，并自愿承担使用旧版本可能带来的兼容性、稳定性与数据安全风险。</span></label>
@@ -1429,7 +1429,7 @@ footer .brand-mark{box-shadow:none}
         <div class="dlx-file"><i data-ic="file-badge"></i>SkylineVelocity-2.6.0-setup.exe</div>
         <div class="dlx-specs"><div><b>约 83.1 MB</b><span>87,115,770 字节</span></div><div><b>Windows 10/11</b><span>64 位系统</span></div></div>
         <ul class="dlx-feats"><li><i data-ic="check"></i><span>标准安装与卸载流程</span></li><li><i data-ic="check"></i><span>多内核、扩展生态、密码库全量可用</span></li><li><i data-ic="check"></i><span>适合长期日常主力使用</span></li></ul>
-        <div class="dlx-actions"><a class="btn btn-primary" href="https://github.com/skyline-velocity/skyline-velocity.github.io/releases/download/v2.6.0/SkylineVelocity-2.6.0-setup.exe" target="_blank" rel="noopener"><i data-ic="download" style="width:15px;height:15px"></i>下载 exe 安装包</a></div>
+        <div class="dlx-actions"><a class="btn btn-primary" data-release-download="installer" href="https://github.com/skyline-velocity/skyline-velocity.github.io/releases/download/v2.6.0/SkylineVelocity-2.6.0-setup.exe" target="_blank" rel="noopener"><i data-ic="download" style="width:15px;height:15px"></i>下载 exe 安装包</a></div>
         <a class="dlx-link" href="download.html#windows-installer">查看安装说明 <i data-ic="arrow-right" style="width:13px;height:13px"></i></a>
       </article>
 
@@ -1442,7 +1442,7 @@ footer .brand-mark{box-shadow:none}
         <div class="dlx-file"><i data-ic="file-archive"></i>SkylineVelocity-2.6.0-win-x64-portable.zip</div>
         <div class="dlx-specs"><div><b>约 133.7 MB</b><span>140,175,085 字节</span></div><div><b>Windows 10/11</b><span>64 位系统</span></div></div>
         <ul class="dlx-feats"><li><i data-ic="check"></i><span>与安装包相同的功能范围</span></li><li><i data-ic="check"></i><span>无需管理员权限即可运行</span></li><li><i data-ic="check"></i><span>更新时替换整个目录即可</span></li></ul>
-        <div class="dlx-actions"><a class="btn btn-dark" href="https://github.com/skyline-velocity/skyline-velocity.github.io/releases/download/v2.6.0/SkylineVelocity-2.6.0-win-x64-portable.zip" target="_blank" rel="noopener"><i data-ic="download" style="width:15px;height:15px"></i>下载便携包 zip</a></div>
+        <div class="dlx-actions"><a class="btn btn-dark" data-release-download="portable" href="https://github.com/skyline-velocity/skyline-velocity.github.io/releases/download/v2.6.0/SkylineVelocity-2.6.0-win-x64-portable.zip" target="_blank" rel="noopener"><i data-ic="download" style="width:15px;height:15px"></i>下载便携包 zip</a></div>
         <a class="dlx-link" href="download.html#windows-portable">查看便携说明 <i data-ic="arrow-right" style="width:13px;height:13px"></i></a>
       </article>
 

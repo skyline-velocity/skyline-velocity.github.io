@@ -78,7 +78,16 @@
     var cancel = document.getElementById('histCancel');
     var badge = dlg.querySelector('.hist-badge');
     var warn = dlg.querySelector('.hist-warning span');
+    var warnBox = dlg.querySelector('.hist-warning');
+    var warnIcon = dlg.querySelector('.hist-warning svg');
+    var hlHeading = document.getElementById('histHlHeading');
+    var issHeading = document.getElementById('histIssHeading');
+    var ackText = dlg.querySelector('.hist-check span');
     var current = null, lastTrigger = null, closing = false;
+
+    /* Two icon variants: a red triangle for historical risk, a warm spark for the current release. */
+    var ICON_WARN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg>';
+    var ICON_SPARK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10.5 13.9 12.4 12 18l-1.9-5.6L4.5 10.5l5.6-1.9L12 3Z"/><path d="M19 16l.7 2.1 2.1.7-2.1.7L19 21.6l-.7-2.1-2.1-.7 2.1-.7L19 16Z"/></svg>';
 
     var setGate = function(){
       [setup, portable].forEach(function(btn){
@@ -100,9 +109,17 @@
       if(badge) badge.classList.toggle('is-current', isLatest);
       if(title) title.textContent = 'Skyline Velocity v' + v.version;
       if(sub) sub.textContent = (isLatest ? '当前最新版' : '历史版本') + ' · 构建日期 ' + v.date + ' · 能力注册表 ' + v.capabilities + ' 项';
+      if(warnBox) warnBox.classList.toggle('is-latest', isLatest);
+      var curIcon = warnBox ? warnBox.querySelector('svg') : null;
+      if(curIcon) curIcon.outerHTML = isLatest ? ICON_SPARK : ICON_WARN;
       if(warn) warn.textContent = isLatest
-        ? ('你正在确认当前最新版 v' + v.version + '。这是官方推荐版本，包含目前全部新增能力与修复；勾选下方确认后即可下载安装包或便携包。')
+        ? ('正在获取官方最新版 v' + v.version + ' · ' + (v.title || '') + '。这是当前推荐的正式版本，已包含截至今日的全部新增能力、功能修复与安全改进。请浏览本版功能介绍，确认后下载安装包或便携包。')
         : ('你正在下载历史版本 v' + v.version + '。该版本已被后续版本取代，可能缺少后续新增能力、修复与安全改进；请确认你确实需要此版本用于兼容性验证、版本回退或功能对比。');
+      if(hlHeading) hlHeading.textContent = isLatest ? '本版本新增功能' : '此版本升级点';
+      if(issHeading) issHeading.textContent = isLatest ? '版本说明与已知限制' : '已知问题与历史局限';
+      if(ackText) ackText.textContent = isLatest
+        ? ('我已了解 v' + v.version + ' 的新增功能与版本说明，确认下载当前最新版安装包，用于日常浏览与工作。')
+        : '我已阅读并理解上述升级点、已知问题与历史局限，确认需要下载该历史版本，并自愿承担使用旧版本可能带来的兼容性、稳定性与数据安全风险。';
       if(setup) setup.textContent = isLatest ? '确认下载最新版 exe 安装包' : '确认下载 exe 安装包';
       if(portable) portable.textContent = isLatest ? '确认下载最新版便携包' : '确认下载便携包';
       if(hl) hl.innerHTML = (v.highlights || []).map(function(x){ return '<li>' + x + '</li>'; }).join('');
@@ -189,6 +206,17 @@
     dlg.addEventListener('cancel', function(e){ e.preventDefault(); close(); });
     dlg.addEventListener('close', function(){ document.body.style.overflow = ''; });
     window.SkylineOpenHistory = open;
+
+    /* Current release also opens this same dialog — now in feature-intro mode.
+       Static buttons opt in via data-release-download (no direct href jump).
+       Reuses the exact same FLIP animation, gate and download buttons. */
+    document.addEventListener('click', function(e){
+      var btn = e.target.closest('[data-release-download]');
+      if(!btn) return;
+      e.preventDefault();
+      var latest = versions.filter(function(v){ return !!v.latest; })[0];
+      if(latest) open(latest.version, btn);
+    });
   }
 
   /* ---------- Download page: version tabs + feature filter (animated, latest-safe) ---------- */
@@ -209,8 +237,18 @@
       if(vTitle) vTitle.textContent = 'Skyline Velocity v' + data.version;
       if(vMeta) vMeta.textContent = data.date + ' · ' + data.capabilities + ' 项能力 · ' + data.title;
       if(vList) vList.innerHTML = (data.highlights || []).slice(0, 5).map(function(x){ return '<li>' + x + '</li>'; }).join('');
-      if(vSetup) vSetup.href = fileUrl(data, 'installer');
-      if(vPortable) vPortable.href = fileUrl(data, 'portable');
+      /* Current release: downloads open the feature-intro confirm dialog.
+         Historical: route through the existing risk-confirm (data-history). */
+      if(vSetup){
+        vSetup.href = fileUrl(data, 'installer');
+        if(data.latest){ vSetup.setAttribute('data-release-download', 'installer'); vSetup.removeAttribute('data-history'); }
+        else { vSetup.removeAttribute('data-release-download'); vSetup.setAttribute('data-history', data.version); }
+      }
+      if(vPortable){
+        vPortable.href = fileUrl(data, 'portable');
+        if(data.latest){ vPortable.setAttribute('data-release-download', 'portable'); vPortable.removeAttribute('data-history'); }
+        else { vPortable.removeAttribute('data-release-download'); vPortable.setAttribute('data-history', data.version); }
+      }
       if(vBadge){
         vBadge.textContent = data.latest ? '当前最新版' : '历史版本';
         vBadge.classList.toggle('is-history', !data.latest);
@@ -315,8 +353,8 @@
       var points = (v.highlights || []).map(function(x){ return '<li>' + x + '</li>'; }).join('');
       var issues = (v.issues || []).map(function(x){ return '<li>' + x + '</li>'; }).join('');
       var actions = isLatest
-        ? '<a class="vh-mini-btn primary" href="download.html">下载最新版</a>' +
-          '<a class="vh-mini-btn ghost" href="' + fileUrl(v, 'portable') + '">便携包 zip</a>' +
+        ? '<a class="vh-mini-btn primary" data-release-download="installer" href="' + fileUrl(v, 'installer') + '">下载最新版 exe</a>' +
+          '<a class="vh-mini-btn ghost" data-release-download="portable" href="' + fileUrl(v, 'portable') + '">便携包 zip</a>' +
           '<a class="vh-mini-btn ghost" href="version.html?v=' + v.version + '">更新详情</a>'
         : '<a class="vh-mini-btn ghost" href="version.html?v=' + v.version + '">查看升级点与问题</a>' +
           '<button class="vh-mini-btn primary" data-history="' + v.version + '">确认后下载</button>';

@@ -259,7 +259,7 @@
       });
     });
 
-    var featureMap = { intelligence: '2.5.0', onboarding: '2.5.0', auto: '2.5.0', streaming: '2.5.0', icon: '2.4.0', pro: '2.2.0', multi: '2.1.2' };
+    var featureMap = { float: '2.6.0', menu60: '2.6.0', guide19: '2.6.0', intelligence: '2.3.0', onboarding: '2.5.0', auto: '2.5.0', streaming: '2.5.0', icon: '2.4.0', pro: '2.2.0', multi: '2.1.2' };
     document.querySelectorAll('[data-feature]').forEach(function(chip){
       chip.addEventListener('click', function(){
         document.querySelectorAll('[data-feature]').forEach(function(c){ c.classList.remove('active'); });
@@ -270,7 +270,7 @@
       });
     });
 
-    select('2.5.0', false);
+    select('2.6.0', false);
     window.SkylineSelectVersion = select;
   }
 
@@ -278,7 +278,7 @@
   var detail = document.getElementById('versionDetail');
   if(detail){
     var params = new URLSearchParams(location.search);
-    var want = (params.get('v') || params.get('version') || '2.5.0').replace(/^v/, '');
+    var want = (params.get('v') || params.get('version') || '2.6.0').replace(/^v/, '');
     var v = byVersion(want) || versions[0];
     if(v){
       var setup = fileUrl(v, 'installer'), portable = fileUrl(v, 'portable');
@@ -298,4 +298,74 @@
       document.title = 'Skyline Velocity v' + v.version + ' · 版本详情';
     }
   }
+
+  /* ---------- Release timeline (homepage + history page) ----------
+     One vertical rail, newest at top. Each node shows version, tagline,
+     keyword chips, and an animated expandable detail (highlights + issues).
+     Fully data-driven: adding a release only needs a data entry. */
+  var caretSvg = '<svg class="tl-caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+  function buildTimeline(container){
+    if(!container) return;
+    container.innerHTML = versions.map(function(v, i){
+      var isLatest = !!v.latest;
+      var statusTag = isLatest
+        ? '<span class="tl-tag hot">当前最新版</span>'
+        : '<span class="tl-tag">历史版本</span>';
+      var chips = (v.tags || []).map(function(t){ return '<span class="tl-chip">' + t + '</span>'; }).join('');
+      var points = (v.highlights || []).map(function(x){ return '<li>' + x + '</li>'; }).join('');
+      var issues = (v.issues || []).map(function(x){ return '<li>' + x + '</li>'; }).join('');
+      var actions = isLatest
+        ? '<a class="vh-mini-btn primary" href="download.html">下载最新版</a>' +
+          '<a class="vh-mini-btn ghost" href="' + fileUrl(v, 'portable') + '">便携包 zip</a>' +
+          '<a class="vh-mini-btn ghost" href="version.html?v=' + v.version + '">更新详情</a>'
+        : '<a class="vh-mini-btn ghost" href="version.html?v=' + v.version + '">查看升级点与问题</a>' +
+          '<button class="vh-mini-btn primary" data-history="' + v.version + '">确认后下载</button>';
+      var detail =
+        '<ul class="tl-points">' + points + '</ul>' +
+        '<div class="tl-issues"><h5>已知问题与历史局限</h5><ul>' + issues + '</ul></div>';
+      var nodeLabel = isLatest ? 'NEW' : 'v' + v.version.replace(/^(\d+)\.(\d+).*/, '$1.$2');
+      return '<article class="tl-item' + (isLatest ? ' is-latest' : '') + '" data-ver="' + v.version + '">' +
+        '<div class="tl-node" aria-hidden="true">' + nodeLabel + '</div>' +
+        '<div class="tl-card">' +
+          '<div class="tl-top"><div class="tl-ver"><b>v' + v.version + '</b>' + statusTag + '</div>' +
+            '<time class="tl-date">' + v.date + ' · ' + fmt(v.capabilities) + ' 项能力</time></div>' +
+          '<p class="tl-sub">' + v.title + '</p>' +
+          '<div class="tl-chips">' + chips + '</div>' +
+          '<div class="tl-more"><button class="tl-toggle" type="button" aria-expanded="' + (isLatest ? 'true' : 'false') + '">' +
+            '<span class="tl-toggle-text">' + (isLatest ? '收起升级详情' : '展开升级详情 · ' + (v.highlights || []).length + ' 项') + '</span>' + caretSvg + '</button></div>' +
+          '<div class="tl-detail' + (isLatest ? ' open' : '') + '"><div class="tl-detail-inner">' + detail + '</div></div>' +
+          '<div class="tl-actions">' + actions + '</div>' +
+        '</div></article>';
+    }).join('');
+
+    // Expand / collapse with grid-rows transition; label flips in sync.
+    [].slice.call(container.querySelectorAll('.tl-toggle')).forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var card = btn.closest('.tl-item');
+        var detail = card.querySelector('.tl-detail');
+        var open = detail.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        var txt = btn.querySelector('.tl-toggle-text');
+        if(txt){
+          var n = detail.querySelectorAll('.tl-points li').length;
+          txt.textContent = open ? '收起升级详情' : '展开升级详情 · ' + n + ' 项';
+        }
+      });
+    });
+
+    // Staggered slide-in as each node scrolls into view.
+    var items = [].slice.call(container.querySelectorAll('.tl-item'));
+    if(reduceMotion || !('IntersectionObserver' in window)){
+      items.forEach(function(it){ it.classList.add('tl-in'); });
+    }else{
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting){ en.target.classList.add('tl-in'); io.unobserve(en.target); }
+        });
+      }, { threshold: .12 });
+      items.forEach(function(it, i){ it.style.willChange = 'opacity,transform'; io.observe(it); });
+    }
+  }
+  buildTimeline(document.getElementById('releaseTimeline'));
+  buildTimeline(document.getElementById('versionsTimeline'));
 })();

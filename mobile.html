@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skyline Velocity 移动版 · 重构线版本中心</title>
+<meta name="description" content="Skyline Velocity 移动版（Kotlin + Compose 重构线）v0.1 – v0.75 完整版本历史：每个版本升级点、关键修复、验证记录与安装包下载。">
+<link rel="icon" type="image/svg+xml" href="assets/site/app-icon.svg">
+<link rel="preload" as="style" href="site-common.css">
+<link rel="stylesheet" href="site-common.css">
+<style>
+:root{
+  --mb-primary:#cc785c; --mb-primary-2:#e8a55a; --mb-primary-soft:rgba(204,120,92,.12);
+  --mb-ink:#141413; --mb-body:#3d3d3a; --mb-muted:#6c6a64; --mb-faint:#9b968c;
+  --mb-canvas:#faf9f5; --mb-surface:#f5f0e8; --mb-card:#fff; --mb-hairline:#e6dfd8;
+  --mb-dark:#1b1917; --mb-on-dark:#faf9f5; --mb-on-dark-soft:#a8a298;
+  --mb-good:#4e9c66; --mb-bad:#c64545;
+  --mb-shadow:0 18px 46px rgba(30,24,16,.10);
+  --mb-ease:cubic-bezier(.22,1,.36,1);
+  --mb-serif:'Copernicus','Tiempos Headline',Georgia,'Noto Serif SC','Songti SC',serif;
+  --mb-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:'StyreneB',Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:var(--mb-canvas);color:var(--mb-body);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer;border:none;background:none;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 32px}
+.mono{font-family:var(--mb-mono)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---- top bar ---- */
+.topbar{position:fixed;inset:0 0 auto;z-index:90;height:62px;background:rgba(250,249,245,.82);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border-bottom:1px solid var(--mb-hairline)}
+.tb-inner{max-width:1240px;margin:auto;padding:0 28px;height:62px;display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:11px;color:var(--mb-ink);font-size:.8rem;font-weight:750;letter-spacing:.12em}
+.brand img{width:32px;height:32px;border-radius:9px}
+.tb-links{margin-left:auto;display:flex;align-items:center;gap:4px}
+.tb-links a{font-size:.8rem;color:var(--mb-muted);padding:9px 13px;border-radius:9px;transition:background .2s,color .2s}
+.tb-links a:hover{background:var(--mb-surface);color:var(--mb-ink)}
+.tb-links a.on{color:var(--mb-ink);background:var(--mb-primary-soft)}
+.btn-pill{display:inline-flex;align-items:center;height:36px;padding:0 17px;border-radius:999px;background:linear-gradient(100deg,var(--mb-primary),var(--mb-primary-2));color:#fff;font-size:.78rem;font-weight:650;margin-left:8px;box-shadow:0 6px 16px rgba(204,120,92,.28);transition:transform .25s var(--mb-ease),box-shadow .25s}
+.btn-pill:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(204,120,92,.36)}
+
+/* ---- hero ---- */
+.hero{position:relative;padding:148px 0 70px;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-220px;right:-160px;width:720px;height:720px;border-radius:50%;background:radial-gradient(circle,rgba(232,165,90,.18),rgba(204,120,92,0) 68%);pointer-events:none}
+.hero::after{content:'';position:absolute;top:120px;left:-260px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(93,184,166,.10),rgba(0,0,0,0) 70%);pointer-events:none}
+.hero-in{position:relative;z-index:1}
+.kick{display:flex;align-items:center;gap:11px;color:var(--mb-primary);font-size:.74rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.kick::before{content:'';width:26px;height:1.5px;background:var(--mb-primary)}
+.hero h1{font-family:var(--mb-serif);font-size:clamp(2.6rem,5.4vw,4.4rem);line-height:1.05;font-weight:400;letter-spacing:-.02em;color:var(--mb-ink);margin:20px 0 18px}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--mb-primary),var(--mb-primary-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:1.08rem;line-height:1.8;color:var(--mb-body);max-width:62ch}
+.hero .sub{margin-top:12px;font-size:.92rem;color:var(--mb-muted);max-width:64ch;line-height:1.8}
+.stats{display:flex;gap:0;margin-top:44px;flex-wrap:wrap;border-top:1px solid var(--mb-hairline);padding-top:26px}
+.stat{padding-right:44px;margin-right:44px;border-right:1px solid var(--mb-hairline)}
+.stat:last-child{border-right:none}
+.stat b{display:block;font-family:var(--mb-serif);font-size:2.5rem;font-weight:400;color:var(--mb-ink);line-height:1}
+.stat span{font-size:.78rem;color:var(--mb-muted);letter-spacing:.06em}
+
+/* ---- brand note ---- */
+.note{margin-top:44px;display:flex;gap:16px;align-items:flex-start;padding:20px 22px;border-radius:16px;background:linear-gradient(120deg,rgba(204,120,92,.09),rgba(232,165,90,.05));border:1px solid rgba(204,120,92,.22)}
+.note-ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--mb-primary-soft);color:var(--mb-primary)}
+.note h4{font-size:.9rem;color:var(--mb-ink);margin-bottom:5px;font-weight:650}
+.note p{font-size:.82rem;line-height:1.75;color:var(--mb-muted)}
+.note code{font-family:var(--mb-mono);font-size:.78em;background:rgba(0,0,0,.045);padding:1px 6px;border-radius:5px}
+
+/* ---- old version ---- */
+.old{margin:64px 0 10px;}
+.old-card{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;padding:26px 28px;border-radius:20px;background:var(--mb-surface);border:1px solid var(--mb-hairline)}
+.old-tag{display:inline-flex;align-items:center;gap:7px;font-family:var(--mb-mono);font-size:.66rem;letter-spacing:.12em;padding:5px 11px;border-radius:999px;background:rgba(198,69,69,.1);color:#a5473e;border:1px solid rgba(198,69,69,.22)}
+.old-tag i{width:6px;height:6px;border-radius:50%;background:var(--mb-bad)}
+.old-card h3{font-family:var(--mb-serif);font-size:1.45rem;font-weight:400;color:var(--mb-ink);margin:12px 0 8px}
+.old-card p{font-size:.86rem;line-height:1.75;color:var(--mb-muted);max-width:70ch}
+.old-btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--mb-hairline);background:var(--mb-card);font-size:.8rem;font-weight:600;color:var(--mb-body);white-space:nowrap;transition:transform .25s var(--mb-ease)}
+.old-btn:hover{transform:translateY(-2px)}
+
+/* ---- controls ---- */
+.controls{position:sticky;top:62px;z-index:60;margin:56px 0 30px;padding:16px 0;background:linear-gradient(var(--mb-canvas) 70%,rgba(250,249,245,0));}
+.search-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.search{flex:1;min-width:220px;display:flex;align-items:center;gap:10px;height:48px;padding:0 16px;border-radius:14px;background:var(--mb-card);border:1px solid var(--mb-hairline);box-shadow:var(--mb-shadow);transition:border-color .2s,box-shadow .2s}
+.search:focus-within{border-color:var(--mb-primary);box-shadow:0 0 0 3px var(--mb-primary-soft),var(--mb-shadow)}
+.search svg{flex:none;color:var(--mb-faint)}
+.search input{flex:1;border:none;outline:none;background:none;font-size:.9rem;color:var(--mb-ink)}
+.search input::placeholder{color:var(--mb-faint)}
+.search .clear{font-size:.75rem;color:var(--mb-faint);padding:4px 8px;border-radius:6px;display:none}
+.search .clear:hover{background:var(--mb-surface);color:var(--mb-ink)}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{height:36px;padding:0 14px;border-radius:999px;font-size:.76rem;font-weight:600;color:var(--mb-muted);background:var(--mb-card);border:1px solid var(--mb-hairline);display:inline-flex;align-items:center;gap:6px;transition:all .22s var(--mb-ease)}
+.chip:hover{transform:translateY(-2px);border-color:var(--mb-primary)}
+.chip.on{background:var(--mb-ink);color:var(--mb-on-dark);border-color:var(--mb-ink)}
+.chip b{font-family:var(--mb-mono);font-size:.68rem;opacity:.7}
+.result-line{font-size:.78rem;color:var(--mb-muted);margin-top:12px;font-family:var(--mb-mono)}
+.result-line b{color:var(--mb-primary)}
+
+/* ---- timeline ---- */
+.timeline{position:relative;padding:10px 0 40px;margin-top:6px}
+.timeline::before{content:'';position:absolute;left:19px;top:0;bottom:0;width:2px;background:linear-gradient(var(--mb-primary),rgba(204,120,92,.18) 8%,rgba(204,120,92,.10) 92%,transparent)}
+.node{position:relative;padding-left:58px;margin-bottom:16px;opacity:0;transform:translateY(18px)}
+.node.in{animation:nodeIn .6s var(--mb-ease) forwards}
+@keyframes nodeIn{to{opacity:1;transform:none}}
+.node .dot{position:absolute;left:8px;top:26px;width:24px;height:24px;border-radius:50%;background:var(--mb-card);border:2px solid var(--mb-hairline);display:grid;place-items:center;z-index:2;font-family:var(--mb-mono);font-size:.55rem;color:var(--mb-muted);transition:all .3s var(--mb-ease)}
+.node.latest .dot{background:linear-gradient(135deg,var(--mb-primary),var(--mb-primary-2));border-color:transparent;color:#fff;box-shadow:0 0 0 5px var(--mb-primary-soft)}
+.node .dot b{display:none}
+.node.latest .dot b{display:block;font-size:.5rem;font-weight:700;letter-spacing:.02em}
+.node.latest .dot span{display:none}
+.card{background:var(--mb-card);border:1px solid var(--mb-hairline);border-radius:18px;box-shadow:var(--mb-shadow);overflow:hidden;transition:transform .4s var(--mb-ease),box-shadow .4s var(--mb-ease),border-color .3s}
+.card:hover{transform:translateY(-3px);box-shadow:0 26px 60px rgba(30,24,16,.15)}
+.node.latest .card{background:linear-gradient(150deg,#fffaf5,#fdeadd 55%,#fbd9c4);border-color:rgba(204,120,92,.32);box-shadow:0 20px 54px rgba(204,120,92,.18)}
+.card-head{padding:20px 24px;display:flex;align-items:center;gap:14px;cursor:pointer;user-select:none}
+.card-head:focus-visible{outline:2px solid var(--mb-primary);outline-offset:-2px;border-radius:18px}
+.ver{font-family:var(--mb-serif);font-size:1.75rem;color:var(--mb-ink);line-height:1;letter-spacing:-.01em;flex:none}
+.node.latest .ver{font-size:2rem}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.badge{font-family:var(--mb-mono);font-size:.64rem;letter-spacing:.06em;padding:4px 9px;border-radius:999px;background:var(--mb-surface);border:1px solid var(--mb-hairline);color:var(--mb-muted);white-space:nowrap}
+.badge.latest{background:linear-gradient(100deg,var(--mb-primary),var(--mb-primary-2));color:#fff;border-color:transparent}
+.badge.fix{background:rgba(78,156,102,.12);color:var(--mb-good);border-color:rgba(78,156,102,.25)}
+.badge.release{background:rgba(232,165,90,.16);color:#9a6a24;border-color:rgba(232,165,90,.3)}
+.badge.old{background:rgba(198,69,69,.1);color:#a5473e;border-color:rgba(198,69,69,.22)}
+.theme{font-size:.9rem;font-weight:650;color:var(--mb-ink);margin-left:auto;text-align:right}
+.chevron{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:var(--mb-muted);transition:transform .35s var(--mb-ease),background .2s}
+.card-head:hover .chevron{background:var(--mb-surface)}
+.node.latest .card-head:hover .chevron{background:rgba(204,120,92,.1)}
+.node.open .chevron{transform:rotate(180deg)}
+.card-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--mb-ease)}
+.node.open .card-body{grid-template-rows:1fr}
+.body-inner{overflow:hidden}
+.body-pad{padding:0 24px 24px;border-top:1px solid var(--mb-hairline);margin-top:0}
+.node.latest .body-pad{border-top-color:rgba(204,120,92,.18)}
+.sec-t{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mb-primary);margin:20px 0 12px;display:flex;align-items:center;gap:8px}
+.sec-t::before{content:'';width:3px;height:13px;border-radius:2px;background:var(--mb-primary)}
+.feat{list-style:none;display:grid;gap:9px;counter-reset:f}
+.feat li{counter-increment:f;display:flex;gap:12px;font-size:.85rem;line-height:1.65;color:var(--mb-body)}
+.feat li::before{content:counter(f);flex:none;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-family:var(--mb-mono);font-size:.62rem;background:var(--mb-primary-soft);color:var(--mb-primary);margin-top:2px}
+.node.latest .feat li::before{background:rgba(204,120,92,.16)}
+.fixbox{background:var(--mb-surface);border-radius:12px;padding:14px 16px;display:grid;gap:8px}
+.node.latest .fixbox{background:rgba(255,255,255,.6)}
+.fixbox li{list-style:none;display:flex;gap:9px;font-size:.81rem;line-height:1.65;color:var(--mb-body)}
+.fixbox li::before{content:'↺';color:var(--mb-good);flex:none;font-weight:700}
+.vbox{display:grid;gap:7px}
+.vbox li{list-style:none;font-size:.79rem;line-height:1.7;color:var(--mb-muted);padding-left:16px;position:relative}
+.vbox li::before{content:'✓';position:absolute;left:0;color:var(--mb-good)}
+.fb{font-size:.82rem;line-height:1.7;color:var(--mb-body);padding:12px 14px;border-left:3px solid var(--mb-primary-2);background:var(--mb-surface);border-radius:0 10px 10px 0}
+.eng{font-size:.8rem;line-height:1.7;color:var(--mb-body);background:var(--mb-surface);padding:12px 14px;border-radius:10px}
+.nobuild{font-size:.82rem;line-height:1.7;color:var(--mb-muted);background:var(--mb-surface);padding:14px 16px;border-radius:12px;border:1px dashed var(--mb-hairline)}
+.nobuild b{color:var(--mb-ink)}
+
+/* ---- downloads ---- */
+.dl-wrap{margin-top:22px;display:grid;gap:10px}
+.dl{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:13px;background:var(--mb-surface);border:1px solid var(--mb-hairline)}
+.node.latest .dl{background:rgba(255,255,255,.72)}
+.dl-ic{width:38px;height:38px;border-radius:10px;flex:none;display:grid;place-items:center;background:var(--mb-card);color:var(--mb-primary);border:1px solid var(--mb-hairline)}
+.dl-meta{flex:1;min-width:0}
+.dl-meta b{display:block;font-size:.82rem;color:var(--mb-ink);font-weight:650}
+.dl-meta span{font-family:var(--mb-mono);font-size:.68rem;color:var(--mb-faint)}
+.dl-meta .sha{display:block;font-family:var(--mb-mono);font-size:.62rem;color:var(--mb-muted);margin-top:3px;word-break:break-all}
+.dl-btn{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 16px;border-radius:999px;background:var(--mb-ink);color:var(--mb-on-dark);font-size:.78rem;font-weight:600;white-space:nowrap;transition:transform .25s var(--mb-ease)}
+.dl-btn:hover{transform:translateY(-2px)}
+.dl-btn.release{background:linear-gradient(100deg,var(--mb-primary),var(--mb-primary-2))}
+.dl-kind{font-family:var(--mb-mono);font-size:.6rem;letter-spacing:.08em;padding:3px 8px;border-radius:999px;background:var(--mb-card);border:1px solid var(--mb-hairline);color:var(--mb-muted)}
+
+/* ---- empty ---- */
+.empty{text-align:center;padding:70px 20px;color:var(--mb-muted)}
+.empty b{display:block;font-family:var(--mb-serif);font-size:1.4rem;color:var(--mb-ink);margin-bottom:8px}
+
+/* ---- footer ---- */
+footer{background:var(--mb-dark);color:var(--mb-on-dark-soft);margin-top:80px;padding:48px 0 32px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.foot-brand{display:flex;align-items:center;gap:11px;color:var(--mb-on-dark)}
+.foot-brand img{width:32px;height:32px;border-radius:9px}
+.foot small{font-size:.74rem;line-height:1.8}
+.foot a{color:var(--mb-primary-2)}
+.foot a:hover{text-decoration:underline}
+
+/* ---- toast ---- */
+.toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);z-index:200;background:var(--mb-ink);color:var(--mb-on-dark);padding:12px 20px;border-radius:12px;font-size:.82rem;box-shadow:var(--mb-shadow);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s var(--mb-ease)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:760px){
+  .wrap{padding:0 20px}
+  .tb-links a:not(.btn-pill){display:none}
+  .stat{padding-right:24px;margin-right:24px}
+  .stat b{font-size:2rem}
+  .old-card{grid-template-columns:1fr}
+  .theme{margin-left:0;text-align:left;width:100%;margin-top:4px}
+  .card-head{flex-wrap:wrap}
+  .ver{font-size:1.5rem}
+  .node.latest .ver{font-size:1.7rem}
+  .controls{top:62px}
+  .dl{flex-wrap:wrap}
+  .dl-meta{min-width:100%}
+  .timeline::before{left:11px}
+  .node{padding-left:40px}
+  .node .dot{left:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.node{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="tb-inner">
+    <a class="brand" href="#top"><img src="assets/site/app-icon.png" alt=""> SKYLINE VELOCITY</a>
+    <nav class="tb-links">
+      <a href="index.html">官网首页</a>
+      <a href="download.html">Windows 下载</a>
+      <a href="versions.html">版本历史</a>
+      <a href="mobile.html" class="on">移动版</a>
+      <a class="btn-pill" href="#timeline">选择版本</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="kick">Mobile · Reconstructed Line</div>
+      <h1>同一产品，<br><em>装进口袋。</em></h1>
+      <p class="lead">Skyline Velocity 移动版，采用 Kotlin + Compose 原生重构，与桌面端共享同一产品理念。从 v0.1 到 v0.75，每一次升级都留有完整记录。</p>
+      <p class="sub">下面按时间轴列出全部 75 个版本。点击任意版本展开，可查看该版全部升级点、关键修复、验证记录，以及对应的 debug 测试包与 release 正式包下载。</p>
+      <div class="stats">
+        <div class="stat"><b id="sVer">75</b><span>个版本 · v0.1 → v0.75</span></div>
+        <div class="stat"><b id="sFeat">546</b><span>项升级点记录</span></div>
+        <div class="stat"><b id="sApk">78</b><span>个构建产物</span></div>
+        <div class="stat"><b id="sLatest">v0.75</b><span>当前最新构建</span></div>
+      </div>
+
+      <div class="note">
+        <div class="note-ic">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        </div>
+        <div>
+          <h4>关于名称</h4>
+          <p id="brandNote"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="old">
+    <div class="wrap">
+      <div class="old-card">
+        <div>
+          <span class="old-tag"><i></i> OLD 版本 · 历史架构</span>
+          <h3>Android 2.0.0 · WebView 双壳版</h3>
+          <p>这是移动端的旧版本，采用 HTML-in-WebView 双壳架构，功能与稳定性均未达到正式版标准。它与下方 Kotlin + Compose 重构线是两条独立的技术路线。下方重构版本才是当前持续迭代的移动版。</p>
+        </div>
+        <div>
+          <a class="old-btn" id="oldBtn" href="#">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+            下载 OLD 版（预览）
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="timeline">
+    <div class="wrap">
+      <div class="controls">
+        <div class="search-row">
+          <label class="search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input id="q" type="search" placeholder="搜索版本号、主题词或功能点，例如 0.65、下载、深色、阅读器…" autocomplete="off">
+            <button class="clear" id="clear" aria-label="清空">清空</button>
+          </label>
+          <div class="chips" id="filters">
+            <button class="chip on" data-f="all">全部 <b id="cAll">75</b></button>
+            <button class="chip" data-f="release">有正式包 <b id="cRel">4</b></button>
+            <button class="chip" data-f="fix">含关键修复 <b id="cFix">0</b></button>
+            <button class="chip" data-f="latest">最新版</button>
+          </div>
+        </div>
+        <div class="result-line" id="resultLine">显示全部 <b>75</b> 个版本</div>
+      </div>
+
+      <div class="timeline" id="tl"></div>
+      <div class="empty" id="empty" style="display:none">
+        <b>没有匹配的版本</b>
+        <span>试试更短的关键词，或清空搜索条件。</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="foot-brand"><img src="assets/site/app-icon.png" alt=""><div><strong style="font-family:var(--mb-serif)">Skyline Velocity</strong><br><small>移动版 · 重构线 · Skyline Engineering</small></div></div>
+    <div>
+      <div><a href="index.html">官网首页</a> · <a href="download.html">Windows 下载</a> · <a href="versions.html">版本历史</a></div>
+      <small style="display:block;margin-top:8px">应用名 Skyline · APK 文件名中的 SkylineMobile 为开发期遗留标识</small>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="mobile-data.js"></script>
+<script>
+(function(){
+  'use strict';
+  var D = window.SKYLINE_MOBILE || {versions:[],old:{}};
+  var VS = D.versions.slice().reverse(); // newest-first: latest release pinned to top
+  var tl = document.getElementById('tl');
+  var q = document.getElementById('q');
+  var clearBtn = document.getElementById('clear');
+  var empty = document.getElementById('empty');
+  var resultLine = document.getElementById('resultLine');
+  var filter = 'all';
+  var toast = document.getElementById('toast');
+
+  // stats + brand note
+  document.getElementById('sVer').textContent = D.stats.version_count;
+  document.getElementById('sFeat').textContent = D.stats.feature_total;
+  document.getElementById('sApk').textContent = D.stats.apk_count;
+  document.getElementById('sLatest').textContent = 'v' + (VS[0] ? VS[0].v : '0.75.0');
+  document.getElementById('brandNote').textContent = D.brandNote;
+  document.getElementById('cAll').textContent = VS.length;
+  document.getElementById('cRel').textContent = VS.filter(function(v){return v.apks.some(function(a){return a.kind==='release';});}).length;
+  document.getElementById('cFix').textContent = VS.filter(function(v){return v.fixes.length;}).length;
+  if(D.old && D.old.apk){ document.getElementById('oldBtn').href = D.old.apk.url; }
+
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function fmtSize(n){ if(n>=1048576) return (n/1048576).toFixed(1)+' MB'; if(n>=1024) return (n/1024).toFixed(0)+' KB'; return n+' B'; }
+
+  function dlHtml(v){
+    var html = '<div class="dl-wrap">';
+    if(v.noBuild){
+      html += '<div class="nobuild">本版为发布工程化阶段，未产出独立 APK；构建成果并入 <b>0.57.0-release.apk</b>。'+
+        (v.fallback? ' <a class="dl-btn" style="margin-left:8px" href="'+esc(v.fallback.url)+'" target="_blank" rel="noopener" data-track>下载 0.57 正式包</a>':'')+'</div>';
+    }
+    v.apks.forEach(function(a){
+      var isRel = a.kind==='release';
+      html += '<div class="dl">'+
+        '<div class="dl-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></div>'+
+        '<div class="dl-meta"><b>'+esc(a.name)+'</b>'+
+        '<span class="dl-kind">'+esc(isRel?'RELEASE 正式版':'DEBUG 测试版')+' · '+fmtSize(a.size)+'</span>'+
+        '<span class="sha">SHA-256 '+esc(a.sha)+'…</span></div>'+
+        '<a class="dl-btn'+(isRel?' release':'')+'" href="'+esc(a.url)+'" target="_blank" rel="noopener" data-track>'+
+          (isRel?'下载正式包':'下载测试包')+'</a></div>';
+    });
+    return html + '</div>';
+  }
+
+  function nodeHtml(v, idx){
+    var latest = v.v==='0.75.0';
+    var badges = '';
+    if(latest) badges += '<span class="badge latest">当前最新版</span>';
+    if(v.apks.some(function(a){return a.kind==='release';})) badges += '<span class="badge release">含正式包</span>';
+    if(v.fixes.length) badges += '<span class="badge fix">'+v.fixes.length+' 项修复</span>';
+    if(v.noBuild) badges += '<span class="badge">无独立构建</span>';
+
+    var b = '<article class="node'+(latest?' latest':'')+'" data-v="'+esc(v.v)+'" data-idx="'+idx+'">';
+    b += '<div class="dot"><span>'+esc(v.num)+'</span><b>NEW</b></div>';
+    b += '<div class="card">';
+    b += '<div class="card-head" role="button" tabindex="0" aria-expanded="false">';
+    b += '<span class="ver">v'+esc(v.v)+'</span>';
+    b += '<span class="badges">'+badges+'</span>';
+    b += '<span class="theme">'+esc(v.theme||'版本更新')+'</span>';
+    b += '<span class="chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span>';
+    b += '</div>';
+    b += '<div class="card-body"><div class="body-inner"><div class="body-pad">';
+    if(v.feedback) b += '<div class="sec-t">用户反馈</div><div class="fb">'+esc(v.feedback)+'</div>';
+    b += '<div class="sec-t">升级点 · '+v.features.length+' 项</div><ol class="feat">'+v.features.map(function(f){return '<li>'+esc(f)+'</li>';}).join('')+'</ol>';
+    if(v.fixes.length){
+      b += '<div class="sec-t">关键修复 · '+v.fixes.length+' 项</div><ul class="fixbox">'+v.fixes.map(function(f){return '<li>'+esc(f)+'</li>';}).join('')+'</ul>';
+    }
+    if(v.verification.length){
+      b += '<div class="sec-t">验证记录</div><ul class="vbox">'+v.verification.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>';
+    }
+    if(v.engineering){
+      b += '<div class="sec-t">发布工程化补充</div><div class="eng">'+esc(v.engineering)+'</div>';
+    }
+    b += '<div class="sec-t">下载此版本</div>'+dlHtml(v);
+    b += '</div></div></div>';
+    b += '</div></article>';
+    return b;
+  }
+
+  function render(list){
+    // preserve original index for stable animation
+    tl.innerHTML = list.map(function(v){ return nodeHtml(v, VS.indexOf(v)); }).join('');
+    empty.style.display = list.length? 'none':'block';
+    resultLine.innerHTML = '显示 <b>'+list.length+'</b> 个版本'+(filter!=='all'? ' · 已筛选':'')+(q.value.trim()? ' · 关键词“'+esc(q.value.trim())+'”':'');
+    // stagger reveal
+    var nodes = tl.querySelectorAll('.node');
+    nodes.forEach(function(n,i){
+      n.style.animationDelay = Math.min(i,14)*45+'ms';
+      if('IntersectionObserver' in window){
+        io.observe(n);
+      } else { n.classList.add('in'); }
+    });
+    bindCards();
+  }
+
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{rootMargin:'80px'}) : null;
+
+  function bindCards(){
+    tl.querySelectorAll('.card-head').forEach(function(h){
+      var toggle = function(){
+        var node = h.closest('.node');
+        var open = node.classList.toggle('open');
+        h.setAttribute('aria-expanded', open?'true':'false');
+      };
+      h.addEventListener('click', toggle);
+      h.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); } });
+    });
+  }
+
+  function matches(v, term){
+    if(!term) return true;
+    var hay = [v.v, 'v'+v.v, v.theme, v.tag].concat(v.features).concat(v.fixes).join(' ').toLowerCase();
+    return term.toLowerCase().split(/\s+/).every(function(t){ return hay.indexOf(t)>=0; });
+  }
+  function apply(){
+    var term = q.value.trim();
+    var list = VS.filter(function(v){
+      if(!matches(v,term)) return false;
+      if(filter==='release') return v.apks.some(function(a){return a.kind==='release';});
+      if(filter==='fix') return v.fixes.length>0;
+      if(filter==='latest') return v.v==='0.75.0';
+      return true;
+    });
+    clearBtn.style.display = term? 'block':'none';
+    render(list);
+  }
+
+  q.addEventListener('input', apply);
+  clearBtn.addEventListener('click', function(){ q.value=''; apply(); q.focus(); });
+  document.getElementById('filters').addEventListener('click', function(e){
+    var c = e.target.closest('.chip'); if(!c) return;
+    filter = c.getAttribute('data-f');
+    document.querySelectorAll('#filters .chip').forEach(function(x){x.classList.toggle('on', x===c);});
+    apply();
+  });
+
+  // lightweight click feedback + download toast (reuse for every control)
+  function showToast(msg){ toast.textContent = msg; toast.classList.add('show'); clearTimeout(showToast._t); showToast._t=setTimeout(function(){toast.classList.remove('show');},2200); }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a[data-track]');
+    if(a) showToast('已开始下载 · '+a.textContent.trim());
+    var b = e.target.closest('.btn-pill,.chip,.old-btn,.dl-btn');
+    if(b && !a){ /* press feedback handled by CSS :hover/:active */ }
+  });
+
+  render(VS);
+})();
+</script>
+</body>
+</html>

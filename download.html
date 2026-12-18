@@ -165,6 +165,10 @@ h1,h2,h3,h4{font-family:var(--font-serif);color:var(--c-ink);font-weight:400;let
 .exe .card-note{color:#8d877e}
 
 /* Android */
+.rebuild-banner{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:22px 26px;margin-bottom:24px;border-radius:18px;background:linear-gradient(120deg,#fffaf5,#fdeadd 60%,#fbd9c4);border:1px solid rgba(204,120,92,.3);box-shadow:var(--shadow-1)}
+.rb-tag{display:inline-block;font-family:var(--font-mono);font-size:.66rem;letter-spacing:.12em;padding:5px 10px;border-radius:999px;background:linear-gradient(100deg,var(--c-primary),#e8a55a);color:#fff;margin-bottom:9px}
+.rb-txt h3{font-family:var(--font-serif);font-size:1.3rem;font-weight:400;color:var(--c-ink);margin-bottom:6px}
+.rb-txt p{font-size:.84rem;line-height:1.7;color:var(--c-body);max-width:70ch}
 .android-layout{display:grid;grid-template-columns:.88fr 1.12fr;gap:24px;align-items:stretch}
 .disclaimer{border-radius:var(--r-2xl);padding:30px;background:linear-gradient(160deg,rgba(198,69,69,.1),rgba(212,160,23,.06));border:1px solid rgba(198,69,69,.24);box-shadow:var(--shadow-1)}
 .disclaimer-top{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
@@ -286,6 +290,7 @@ footer{background:var(--c-dark);color:var(--c-on-dark-soft);padding:58px 0 30px;
     <div class="crumb">/ <b>下载中心</b></div>
     <div class="top-right">
       <a class="top-link" href="versions.html">版本历史</a>
+      <a class="top-link" href="mobile.html">移动版</a>
       <a class="top-link" href="index.html">返回官网</a>
       <a class="btn btn-primary btn-sm" href="#windows-installer">立即下载</a>
       <button class="mobile-toggle" id="mobileToggle" aria-label="打开导航"><i data-ic="more-menu"></i></button>
@@ -299,7 +304,8 @@ footer{background:var(--c-dark);color:var(--c-on-dark-soft);padding:58px 0 30px;
     <a href="versions.html">完整版本历史</a>
     <a href="#windows-installer">Windows 安装包 · exe</a>
     <a href="#windows-portable">便携版 · zip</a>
-    <a href="#android">Android 预览版 · apk</a>
+    <a href="#android">Android OLD 版 · apk</a>
+    <a href="mobile.html">移动版 · 重构线 v0.x</a>
     <a href="#notes">下载前须知</a>
     <a href="#faq">常见问题</a>
     <span class="nav-dot">OFFICIAL RELEASES</span>
@@ -422,7 +428,15 @@ footer{background:var(--c-dark);color:var(--c-on-dark-soft);padding:58px 0 30px;
 
 <section class="section" id="android">
   <div class="wrap">
-    <div class="section-head reveal"><div class="kicker">Android · v2.0.0</div><h2>Android 开发者预览版</h2><p>这是面向验证与早期体验的预览构建，成熟度与 Windows 正式版不同。请先阅读以下免责说明，再决定是否下载安装。</p></div>
+    <div class="section-head reveal"><div class="kicker">Android · OLD 版本</div><h2>Android OLD 版 · 开发者预览</h2><p>这是移动端的旧版（WebView 双壳架构 v2.0.0），面向历史验证与早期体验，成熟度与 Windows 正式版不同。如需当前持续迭代的移动版，请查看下方重构线入口。</p></div>
+    <div class="rebuild-banner reveal">
+      <div class="rb-txt">
+        <span class="rb-tag">NEW LINE · 重构版本</span>
+        <h3>Skyline Velocity 移动版 · Kotlin + Compose 重构线</h3>
+        <p>从 v0.1 到 v0.75 共 75 个版本，每版均保留升级点、关键修复与验证记录，提供 debug 测试包与 release 正式包下载。这是当前持续迭代的移动端。</p>
+      </div>
+      <a class="btn btn-primary" href="mobile.html">前往移动版版本中心 →</a>
+    </div>
     <div class="android-layout">
       <aside class="disclaimer reveal">
         <div class="disclaimer-top"><div class="disclaimer-ic"><i data-ic="triangle-alert"></i></div><div><h3>免责声明</h3><div class="en">DEVELOPER PREVIEW · NOT FOR DAILY DRIVING</div></div></div>

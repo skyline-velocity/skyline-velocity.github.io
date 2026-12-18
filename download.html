@@ -398,7 +398,7 @@ footer{background:var(--c-dark);color:var(--c-on-dark-soft);padding:58px 0 30px;
           <li><i data-ic="check"></i><span>包含多内核、扩展生态、本地加密密码库与完整阅读工具链</span></li>
           <li><i data-ic="check"></i><span>适合长期日常使用，兼容 Windows 10 与 Windows 11</span></li>
         </ul>
-        <a class="btn btn-primary btn-full" data-release-download="installer" href="https://github.com/skyline-velocity/skyline-velocity.github.io/releases/download/v2.6.0/SkylineVelocity-2.6.0-setup.exe"><i data-ic="download"></i>下载 exe 安装包</a>
+        <a class="btn btn-primary btn-full" data-release-download="installer" href="https://github.com/skyline-velocity/skyline-windows/releases/download/v2.6.0/SkylineVelocity-2.6.0-setup.exe"><i data-ic="download"></i>下载 exe 安装包</a>
         <p class="card-note">点击后跳转至 GitHub Releases 官方发布页并开始下载；如浏览器拦截，请在下载提示中选择保留文件。</p>
       </article>
 
@@ -419,7 +419,7 @@ footer{background:var(--c-dark);color:var(--c-on-dark-soft);padding:58px 0 30px;
           <li><i data-ic="check"></i><span>适合移动办公、公共场所电脑与版本隔离测试</span></li>
           <li><i data-ic="check"></i><span>解压后直接运行主程序；更新时替换整个目录即可</span></li>
         </ul>
-        <a class="btn btn-dark btn-full" data-release-download="portable" href="https://github.com/skyline-velocity/skyline-velocity.github.io/releases/download/v2.6.0/SkylineVelocity-2.6.0-win-x64-portable.zip"><i data-ic="download"></i>下载便携包 zip</a>
+        <a class="btn btn-dark btn-full" data-release-download="portable" href="https://github.com/skyline-velocity/skyline-windows/releases/download/v2.6.0/SkylineVelocity-2.6.0-win-x64-portable.zip"><i data-ic="download"></i>下载便携包 zip</a>
         <p class="card-note">压缩包体积更大是因为包含完整运行时依赖；首次启动时解压速度取决于磁盘性能。</p>
       </article>
     </div>
@@ -486,7 +486,7 @@ footer{background:var(--c-dark);color:var(--c-on-dark-soft);padding:58px 0 30px;
       <details class="faq-item"><summary>“限时免费”是什么意思？</summary><p>当前版本开放免费下载与使用，无需订阅或账号。后续若分发策略发生变化，会以本下载页与官方仓库公告为准；已下载版本的使用方式不受页面文案变化影响。</p></details>
       <details class="faq-item"><summary>为什么 Android 版本还是 2.0.0？</summary><p>Android 端当前为开发者预览构建，尚未同步桌面端 2.1.x 的全部能力。它用于验证共享层、WebView 与 JS Bridge 的移动端表现，成熟度与桌面正式版不同。</p></details>
       <details class="faq-item"><summary>Android 预览版可以作为主力浏览器吗？</summary><p>不建议。该构建存在较多已知严重问题，可能影响稳定性、功能可用性与数据完整性。请将它视为试验性构建，重要任务请使用 Windows 正式版或其他稳定浏览器。</p></details>
-      <details class="faq-item"><summary>下载被浏览器拦截怎么办？</summary><p>GitHub Releases 的二进制文件有时会被安全软件提示。请确认地址为 github.com/skyline-velocity/skyline-velocity.github.io/releases/download/v2.6.0/，核对文件名后再选择保留；不要从第三方镜像替换文件。</p></details>
+      <details class="faq-item"><summary>下载被浏览器拦截怎么办？</summary><p>GitHub Releases 的二进制文件有时会被安全软件提示。请确认地址为 github.com/skyline-velocity/skyline-windows/releases/download/v2.6.0/，核对文件名后再选择保留；不要从第三方镜像替换文件。</p></details>
     </div>
   </div>
 </section>
@@ -698,7 +698,7 @@ sections.forEach(s=>navObs.observe(s));
 navLinks.forEach(a=>a.addEventListener('click',()=>{navLinks.forEach(x=>x.classList.remove('active'));a.classList.add('active')}));
 document.getElementById('mobileToggle').addEventListener('click',()=>{document.getElementById('subnav').scrollBy({left:240,behavior:'smooth'})});
 
-const APK_URL='https://github.com/skyline-velocity/skyline-velocity.github.io/releases/download/v2.5.0/SkylineVelocity-2.0.0-android.apk';
+const APK_URL='https://github.com/skyline-velocity/skyline-windows/releases/download/v2.1.2/SkylineVelocity-2.0.0-android.apk';
 const dlg=document.getElementById('apkDialog');
 const ack=document.getElementById('apkAck');
 const confirm=document.getElementById('apkConfirmBtn');

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skyline Velocity 移动版 · 重构线版本中心</title>
-<meta name="description" content="Skyline Velocity 移动版（Kotlin + Compose 重构线）v0.1 – v0.75 完整版本历史：每个版本升级点、关键修复、验证记录与安装包下载。">
+<meta name="description" content="Skyline Velocity 移动版（Kotlin + Compose 重构线）v0.1 – v3.7 完整版本历史：每个版本升级点、关键修复、验证记录与安装包下载。">
 <link rel="icon" type="image/svg+xml" href="assets/site/app-icon.svg">
 <link rel="preload" as="style" href="site-common.css">
 <link rel="stylesheet" href="site-common.css">
@@ -217,13 +217,22 @@ footer{background:var(--mb-dark);color:var(--mb-on-dark-soft);margin-top:80px;pa
     <div class="wrap hero-in">
       <div class="kick">Mobile · Reconstructed Line</div>
       <h1>同一产品，<br><em>装进口袋。</em></h1>
-      <p class="lead">Skyline Velocity 移动版，采用 Kotlin + Compose 原生重构，与桌面端共享同一产品理念。从 v0.1 到 v0.75，每一次升级都留有完整记录。</p>
-      <p class="sub">移动版与 Windows 桌面端分属两个独立发布仓库，各自拥有独立的最新版：桌面端最新版为 v2.6.0，移动端最新版为 v0.75。下面按时间轴列出全部 75 个版本。点击任意版本展开，可查看该版全部升级点、关键修复、验证记录，以及对应的 debug 测试包与 release 正式包下载。</p>
+      <p class="lead">Skyline Velocity 移动版，采用 Kotlin + Compose 原生重构，与桌面端共享同一产品理念。从 v0.1 到 v3.7，每一次升级都留有完整记录。</p>
+      <p class="sub">移动版与 Windows 桌面端分属两个独立发布仓库，各自拥有独立的最新版：桌面端最新版为 v2.6.0，移动端最新版为 <b id="latestInline">v3.7</b>。下面按时间轴列出全部版本。点击任意版本展开，可查看该版全部升级点、关键修复、验证记录，以及对应的 debug 测试包与 release 正式包下载。</p>
       <div class="stats">
-        <div class="stat"><b id="sVer">75</b><span>个版本 · v0.1 → v0.75</span></div>
-        <div class="stat"><b id="sFeat">546</b><span>项升级点记录</span></div>
-        <div class="stat"><b id="sApk">78</b><span>个构建产物</span></div>
-        <div class="stat"><b id="sLatest">v0.75</b><span>当前最新构建</span></div>
+        <div class="stat"><b id="sVer">91</b><span>个版本 · v0.1 → v3.7</span></div>
+        <div class="stat"><b id="sFeat">636</b><span>项升级点记录</span></div>
+        <div class="stat"><b id="sApk">97</b><span>个构建产物</span></div>
+        <div class="stat"><b id="sLatest">v3.7</b><span>当前最新构建</span></div>
+      </div>
+      <div class="note" style="margin-top:14px">
+        <div class="note-ic">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg>
+        </div>
+        <div>
+          <h4>版本体系</h4>
+          <p id="systemNote">v0.1–v0.84 为 0.x 迭代线；v3.0.0 起切换为 3.x 版本体系，此前全部迭代合并计入 3.0 基线。当前最新稳定版为 v3.7.0。</p>
+        </div>
       </div>
 
       <div class="note">
@@ -266,13 +275,13 @@ footer{background:var(--mb-dark);color:var(--mb-on-dark-soft);margin-top:80px;pa
             <button class="clear" id="clear" aria-label="清空">清空</button>
           </label>
           <div class="chips" id="filters">
-            <button class="chip on" data-f="all">全部 <b id="cAll">75</b></button>
-            <button class="chip" data-f="release">有正式包 <b id="cRel">4</b></button>
-            <button class="chip" data-f="fix">含关键修复 <b id="cFix">0</b></button>
+            <button class="chip on" data-f="all">全部 <b id="cAll">91</b></button>
+            <button class="chip" data-f="release">有正式包 <b id="cRel">13</b></button>
+            <button class="chip" data-f="fix">含关键修复 <b id="cFix">84</b></button>
             <button class="chip" data-f="latest">最新版</button>
           </div>
         </div>
-        <div class="result-line" id="resultLine">显示全部 <b>75</b> 个版本</div>
+        <div class="result-line" id="resultLine">显示全部 <b>91</b> 个版本</div>
       </div>
 
       <div class="timeline" id="tl"></div>
@@ -302,6 +311,7 @@ footer{background:var(--mb-dark);color:var(--mb-on-dark-soft);margin-top:80px;pa
   'use strict';
   var D = window.SKYLINE_MOBILE || {versions:[],old:{}};
   var VS = D.versions.slice().reverse(); // newest-first: latest release pinned to top
+  var LATEST = D.latestVersion || (VS[0] ? VS[0].v : '');
   var tl = document.getElementById('tl');
   var q = document.getElementById('q');
   var clearBtn = document.getElementById('clear');
@@ -314,7 +324,9 @@ footer{background:var(--mb-dark);color:var(--mb-on-dark-soft);margin-top:80px;pa
   document.getElementById('sVer').textContent = D.stats.version_count;
   document.getElementById('sFeat').textContent = D.stats.feature_total;
   document.getElementById('sApk').textContent = D.stats.apk_count;
-  document.getElementById('sLatest').textContent = 'v' + (VS[0] ? VS[0].v : '0.75.0');
+  document.getElementById('sLatest').textContent = 'v' + LATEST;
+  var li = document.getElementById('latestInline'); if(li) li.textContent = 'v' + LATEST;
+  var sn = document.getElementById('systemNote'); if(sn && D.systemNote) sn.textContent = D.systemNote;
   document.getElementById('brandNote').textContent = D.brandNote;
   document.getElementById('cAll').textContent = VS.length;
   document.getElementById('cRel').textContent = VS.filter(function(v){return v.apks.some(function(a){return a.kind==='release';});}).length;
@@ -327,8 +339,9 @@ footer{background:var(--mb-dark);color:var(--mb-on-dark-soft);margin-top:80px;pa
   function dlHtml(v){
     var html = '<div class="dl-wrap">';
     if(v.noBuild){
-      html += '<div class="nobuild">本版为发布工程化阶段，未产出独立 APK；构建成果并入 <b>0.57.0-release.apk</b>。'+
-        (v.fallback? ' <a class="dl-btn" style="margin-left:8px" href="'+esc(v.fallback.url)+'" target="_blank" rel="noopener" data-track>下载 0.57 正式包</a>':'')+'</div>';
+      var fbName = v.fallback ? v.fallback.name : '相邻版本正式包';
+      html += '<div class="nobuild">本版未提供独立 APK（测试包已随工作区清理移除或本阶段为发布工程化）；请使用 <b>'+esc(fbName)+'</b>。'+
+        (v.fallback? ' <a class="dl-btn" style="margin-left:8px" href="'+esc(v.fallback.url)+'" target="_blank" rel="noopener" data-track>下载 '+esc(v.fallback.version)+' 正式包</a>':'')+'</div>';
     }
     v.apks.forEach(function(a){
       var isRel = a.kind==='release';
@@ -344,7 +357,7 @@ footer{background:var(--mb-dark);color:var(--mb-on-dark-soft);margin-top:80px;pa
   }
 
   function nodeHtml(v, idx){
-    var latest = v.v==='0.75.0';
+    var latest = v.v===LATEST;
     var badges = '';
     if(latest) badges += '<span class="badge latest">当前最新版</span>';
     if(v.apks.some(function(a){return a.kind==='release';})) badges += '<span class="badge release">含正式包</span>';
@@ -421,7 +434,7 @@ footer{background:var(--mb-dark);color:var(--mb-on-dark-soft);margin-top:80px;pa
       if(!matches(v,term)) return false;
       if(filter==='release') return v.apks.some(function(a){return a.kind==='release';});
       if(filter==='fix') return v.fixes.length>0;
-      if(filter==='latest') return v.v==='0.75.0';
+      if(filter==='latest') return v.v===LATEST;
       return true;
     });
     clearBtn.style.display = term? 'block':'none';

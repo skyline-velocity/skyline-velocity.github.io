@@ -496,6 +496,15 @@ footer .brand-mark{box-shadow:none}
 :root{--r-2xl:24px}
 .dl-portal{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:26px;flex-wrap:wrap}
 .dl-portal span{font-size:.76rem;color:var(--c-muted-soft);font-family:var(--font-mono)}
+.mobile-spotlight{display:flex;align-items:center;gap:22px;max-width:820px;margin:30px auto 4px;padding:20px 24px;border-radius:18px;border:1px solid rgba(204,120,92,.28);
+  background:linear-gradient(120deg,#fffaf5,#fdeadd 60%,#fbd9c4);box-shadow:0 14px 40px rgba(204,120,92,.12);flex-wrap:wrap}
+.mobile-spotlight .ms-ic{flex:none;width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--c-primary),var(--c-amber));color:#fff}
+.mobile-spotlight .ms-body{flex:1;min-width:220px}
+.mobile-spotlight .ms-tag{display:inline-block;font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--c-primary-active);margin-bottom:3px}
+.mobile-spotlight h3{margin:0 0 3px;font-size:1.15rem;line-height:1.3;color:var(--c-ink)}
+.mobile-spotlight p{margin:0;font-size:.86rem;line-height:1.55;color:var(--c-body)}
+.mobile-spotlight .ms-cta{flex:none}
+.mobile-spotlight .ms-cta .btn{white-space:nowrap}
 .dl-x-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
 .dlx-card{position:relative;display:flex;flex-direction:column;min-height:500px;padding:30px;border-radius:var(--r-2xl);
   border:1px solid var(--c-hairline);background:rgba(255,255,255,.62);box-shadow:var(--shadow-2);overflow:hidden;
@@ -725,7 +734,7 @@ footer .brand-mark{box-shadow:none}
           <a href="download.html#windows-installer"><i data-ic="monitor-down"></i>Windows 安装包 · exe</a>
           <a href="download.html#windows-portable"><i data-ic="file-archive"></i>Windows 便携包 · zip</a>
           <a href="download.html#android"><i data-ic="smartphone"></i>Android OLD 版 · apk v2.0（WebView 历史版，含风险告知）</a>
-          <a href="mobile.html"><i data-ic="smartphone"></i>移动版 · 重构线 v0.1–v0.75（Kotlin + Compose）</a>
+          <a href="mobile.html"><i data-ic="smartphone"></i>移动版 · 最新版 v3.7.0（Kotlin + Compose 重构线）</a>
         </div>
       </div>
     </nav>
@@ -1420,10 +1429,19 @@ footer .brand-mark{box-shadow:none}
     <div class="section-head" style="text-align:center;max-width:820px;margin-left:auto;margin-right:auto">
       <div class="kicker reveal" style="justify-content:center">限时免费下载</div>
       <h2 class="h-lg reveal">选择适合你的获取方式</h2>
-      <p class="lead reveal" style="margin:0 auto">Windows 安装包与便携包均为 v2.6.0 正式版，功能一致，独立提供下载。Android 为 v2.0.0 开发者预览版，请先阅读风险与免责说明。完整版本对比与下载须知在独立下载中心。</p>
+      <p class="lead reveal" style="margin:0 auto">Windows 安装包与便携包均为 v2.6.0 正式版，功能一致，独立提供下载。安卓正版为移动重构线 v3.7.0（见上方入口）；下方 Android 卡片为 v2.0.0 开发者预览版，请先阅读风险与免责说明。完整版本对比与下载须知在独立下载中心。</p>
       <div class="dl-portal reveal"><a class="btn btn-primary" href="download.html"><i data-ic="arrow-up-right" style="width:15px;height:15px"></i>进入下载中心</a><span>二级菜单 · 三版本清晰分流</span></div>
     </div>
-    <div class="dl-x-grid">
+    <div class="mobile-spotlight reveal">
+      <div class="ms-ic"><i data-ic="smartphone"></i></div>
+      <div class="ms-body">
+        <span class="ms-tag">Mobile · 最新安卓版</span>
+        <h3>Skyline Velocity 移动版 v3.7.0 已发布</h3>
+        <p>Kotlin + Compose 原生重构线，91 个版本完整记录，含 R8 正式签名包。想看或下载最新版安卓应用，请前往移动版本中心。</p>
+      </div>
+      <div class="ms-cta"><a class="btn btn-primary" href="mobile.html"><i data-ic="arrow-up-right" style="width:15px;height:15px"></i>查看最新安卓版</a></div>
+    </div>
+    <div class="dl-x-grid" style="margin-top:22px">
       <article class="dlx-card exe reveal">
         <div class="dlx-step">01 · INSTALLER</div>
         <div class="dlx-ic"><i data-ic="monitor-down"></i></div>

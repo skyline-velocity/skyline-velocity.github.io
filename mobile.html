@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skyline Velocity 移动版 · 重构线版本中心</title>
-<meta name="description" content="Skyline Velocity 移动版（Kotlin + Compose 重构线）v0.1 – v3.7 完整版本历史：每个版本升级点、关键修复、验证记录与安装包下载。">
+<meta name="description" content="Skyline Velocity 移动版（Kotlin + Compose 重构线）v0.1 – v4.5 完整版本历史：每个版本升级点、关键修复、验证记录与安装包下载。">
 <link rel="icon" type="image/svg+xml" href="assets/site/app-icon.svg">
 <link rel="preload" as="style" href="site-common.css">
 <link rel="stylesheet" href="site-common.css">
@@ -217,13 +217,13 @@ footer{background:var(--mb-dark);color:var(--mb-on-dark-soft);margin-top:80px;pa
     <div class="wrap hero-in">
       <div class="kick">Mobile · Reconstructed Line</div>
       <h1>同一产品，<br><em>装进口袋。</em></h1>
-      <p class="lead">Skyline Velocity 移动版，采用 Kotlin + Compose 原生重构，与桌面端共享同一产品理念。从 v0.1 到 v3.7，每一次升级都留有完整记录。</p>
-      <p class="sub">移动版与 Windows 桌面端分属两个独立发布仓库，各自拥有独立的最新版：桌面端最新版为 v2.6.0，移动端最新版为 <b id="latestInline">v3.7</b>。下面按时间轴列出全部版本。点击任意版本展开，可查看该版全部升级点、关键修复、验证记录，以及对应的 debug 测试包与 release 正式包下载。</p>
+      <p class="lead">Skyline Velocity 移动版，采用 Kotlin + Compose 原生重构，与桌面端共享同一产品理念。从 v0.1 到 v4.5，每一次升级都留有完整记录。</p>
+      <p class="sub">移动版与 Windows 桌面端分属两个独立发布仓库，各自拥有独立的最新版：桌面端最新版为 v2.6.0，移动端最新版为 <b id="latestInline">v4.5</b>。下面按时间轴列出全部版本。点击任意版本展开，可查看该版全部升级点、关键修复、验证记录，以及对应的 debug 测试包与 release 正式包下载。</p>
       <div class="stats">
-        <div class="stat"><b id="sVer">91</b><span>个版本 · v0.1 → v3.7</span></div>
-        <div class="stat"><b id="sFeat">636</b><span>项升级点记录</span></div>
-        <div class="stat"><b id="sApk">97</b><span>个构建产物</span></div>
-        <div class="stat"><b id="sLatest">v3.7</b><span>当前最新构建</span></div>
+        <div class="stat"><b id="sVer">98</b><span>个版本 · v0.1 → v4.5</span></div>
+        <div class="stat"><b id="sFeat">680</b><span>项升级点记录</span></div>
+        <div class="stat"><b id="sApk">111</b><span>个构建产物</span></div>
+        <div class="stat"><b id="sLatest">v4.5</b><span>当前最新构建</span></div>
       </div>
       <div class="note" style="margin-top:14px">
         <div class="note-ic">
@@ -231,7 +231,7 @@ footer{background:var(--mb-dark);color:var(--mb-on-dark-soft);margin-top:80px;pa
         </div>
         <div>
           <h4>版本体系</h4>
-          <p id="systemNote">v0.1–v0.84 为 0.x 迭代线；v3.0.0 起切换为 3.x 版本体系，此前全部迭代合并计入 3.0 基线。当前最新稳定版为 v3.7.0。</p>
+          <p id="systemNote">v0.1–v0.84 为 0.x 迭代线；v3.0.0 起切换为 3.x 版本体系；v4.0.0 起进入架构级大版本阶段（规则引擎、多工作区、密码保险库、离线档案等）。当前最新稳定版为 v4.5.0。</p>
         </div>
       </div>
 
@@ -275,13 +275,13 @@ footer{background:var(--mb-dark);color:var(--mb-on-dark-soft);margin-top:80px;pa
             <button class="clear" id="clear" aria-label="清空">清空</button>
           </label>
           <div class="chips" id="filters">
-            <button class="chip on" data-f="all">全部 <b id="cAll">91</b></button>
+            <button class="chip on" data-f="all">全部 <b id="cAll">98</b></button>
             <button class="chip" data-f="release">有正式包 <b id="cRel">13</b></button>
-            <button class="chip" data-f="fix">含关键修复 <b id="cFix">84</b></button>
+            <button class="chip" data-f="fix">含关键修复 <b id="cFix">108</b></button>
             <button class="chip" data-f="latest">最新版</button>
           </div>
         </div>
-        <div class="result-line" id="resultLine">显示全部 <b>91</b> 个版本</div>
+        <div class="result-line" id="resultLine">显示全部 <b>98</b> 个版本</div>
       </div>
 
       <div class="timeline" id="tl"></div>

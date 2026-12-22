@@ -8,6 +8,7 @@
   var D = window.SKYLINE_RELEASES || {};
   var versions = D.versions || [];
   var base = D.base || '';
+  var latestVer = (versions.find(function(x){ return x.latest; }) || versions[0] || {}).version || '3.0.2';
   var fmt = function(n){ return Number(n || 0).toLocaleString('en-US'); };
   var byVersion = function(v){ return versions.find(function(x){ return x.version === String(v).replace(/^v/,''); }) || null; };
   var fileUrl = function(v, kind){ var f = (v.files || []).find(function(x){ return x.kind === kind; }); return f ? base + v.tag + '/' + f.name : ''; };
@@ -308,7 +309,7 @@
       });
     });
 
-    select('2.6.0', false);
+    select(latestVer, false);
     window.SkylineSelectVersion = select;
   }
 
@@ -316,7 +317,7 @@
   var detail = document.getElementById('versionDetail');
   if(detail){
     var params = new URLSearchParams(location.search);
-    var want = (params.get('v') || params.get('version') || '2.6.0').replace(/^v/, '');
+    var want = (params.get('v') || params.get('version') || latestVer).replace(/^v/, '');
     var v = byVersion(want) || versions[0];
     if(v){
       var setup = fileUrl(v, 'installer'), portable = fileUrl(v, 'portable');

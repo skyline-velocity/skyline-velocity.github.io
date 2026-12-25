@@ -8,7 +8,7 @@
   var D = window.SKYLINE_RELEASES || {};
   var versions = D.versions || [];
   var base = D.base || '';
-  var latestVer = (versions.find(function(x){ return x.latest; }) || versions[0] || {}).version || '3.0.3';
+  var latestVer = (versions.find(function(x){ return x.latest; }) || versions[0] || {}).version || '3.0.4';
   var fmt = function(n){ return Number(n || 0).toLocaleString('en-US'); };
   var byVersion = function(v){ return versions.find(function(x){ return x.version === String(v).replace(/^v/,''); }) || null; };
   var fileUrl = function(v, kind){ var f = (v.files || []).find(function(x){ return x.kind === kind; }); return f ? base + v.tag + '/' + f.name : ''; };
